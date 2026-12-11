@@ -674,18 +674,9 @@ body[data-mood="rose"] .ambient-orb-pink {
   gap: 6px;
 }
 
-select.palette-select,
-select.palette-select::picker(select) {
-  appearance: base-select;
-}
-
 select.palette-select {
-  display: inline-flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   min-block-size: 34px;
-  min-inline-size: 144px;
+  max-inline-size: 100%;
   padding: 4px 10px;
   border-radius: var(--radius-xl);
   background-color: var(--control-bg);
@@ -702,72 +693,86 @@ select.palette-select:hover {
   border-color: var(--glass-border-strong);
 }
 
-select.palette-select::picker-icon {
-  color: var(--on-surface);
-  transition: rotate 180ms var(--ease-out-expo);
-}
-
-select.palette-select:open::picker-icon {
-  rotate: 180deg;
-}
-
-select.palette-select selectedcontent {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-inline-size: 0;
-}
-
-select.palette-select::picker(select) {
-  margin-block-start: 6px;
-  padding: 6px;
-  min-inline-size: anchor-size(width);
-  border-radius: var(--radius-lg);
-  background-color: var(--modal-bg);
-  border: 1px solid var(--glass-border-strong);
-  color: var(--on-surface);
-  backdrop-filter: blur(32px);
-  -webkit-backdrop-filter: blur(32px);
-  box-shadow:
-    inset 1px 1px 0 var(--glass-highlight),
-    0 16px 40px rgba(0, 0, 0, 0.28);
-}
-
 select.palette-select option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-block-size: 40px;
-  padding: 8px 10px;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
   background-color: var(--surface-container);
   color: var(--primary);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 140ms var(--ease-out-expo), border-color 140ms var(--ease-out-expo);
 }
 
 @supports (appearance: base-select) {
-  select.palette-select option {
-    background-color: transparent;
+  select.palette-select,
+  select.palette-select::picker(select) {
+    appearance: base-select;
   }
-}
 
-select.palette-select option:hover {
-  background-color: var(--hover-bg);
-}
+  select.palette-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-inline-size: 144px;
+  }
 
-select.palette-select option::checkmark {
-  display: none;
-}
+  select.palette-select::picker-icon {
+    color: var(--on-surface);
+    transition: rotate 180ms var(--ease-out-expo);
+  }
 
-select.palette-select option:checked {
-  background-color: var(--active-bg);
-  border-color: var(--glass-border-strong);
-  color: var(--primary);
-  font-weight: 700;
+  select.palette-select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.palette-select selectedcontent {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-inline-size: 0;
+  }
+
+  select.palette-select::picker(select) {
+    margin-block-start: 6px;
+    padding: 6px;
+    min-inline-size: anchor-size(width);
+    border-radius: var(--radius-lg);
+    background-color: var(--modal-bg);
+    border: 1px solid var(--glass-border-strong);
+    color: var(--on-surface);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    box-shadow:
+      inset 1px 1px 0 var(--glass-highlight),
+      0 16px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  select.palette-select option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-block-size: 40px;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--primary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease-out-expo), border-color 140ms var(--ease-out-expo);
+  }
+
+  select.palette-select option:hover {
+    background-color: var(--hover-bg);
+  }
+
+  select.palette-select option::checkmark {
+    display: none;
+  }
+
+  select.palette-select option:checked {
+    background-color: var(--active-bg);
+    border-color: var(--glass-border-strong);
+    color: var(--primary);
+    font-weight: 700;
+  }
 }
 
 .palette-dot {
@@ -1967,13 +1972,13 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
   }
 
   .site-header {
-    padding: 6px 10px;
-    gap: 6px;
+    padding: 6px 8px;
+    gap: 5px;
   }
 
   .brand {
     order: 1;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     margin-inline-end: auto;
   }
 
@@ -1987,16 +1992,27 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
   }
 
   select.palette-select {
-    min-inline-size: 126px;
+    min-inline-size: 0;
+    inline-size: auto;
     min-block-size: 32px;
-    padding: 4px 8px;
-    font-size: 0.8125rem;
+    padding: 4px 7px;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+
+  select.palette-select selectedcontent {
+    gap: 5px;
+  }
+
+  .palette-dot {
+    inline-size: 12px;
+    block-size: 12px;
   }
 
   .motion-switch {
     order: 2;
     min-block-size: 32px;
-    padding: 4px 8px;
+    padding: 4px 6px;
     gap: 4px;
   }
 
