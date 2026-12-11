@@ -1,7 +1,10 @@
 const PALETTE_STORAGE_KEY = 'ui-kit-gemini-palette';
+const MOVING_GRADIENT_STORAGE_KEY = 'ui-kit-gemini-moving-gradient';
 
 const PALETTE_STOPS = {
   atmospheric: ['#1E3A8A', '#7E22CE', '#DB2777'],
+  'mint-breeze': ['#B8F2D6', '#3ED3A4', '#0E8F6E'],
+  'ocean-depths': ['#062A4A', '#0D7F7B', '#36D9C6'],
   emerald: ['#0F766E', '#059669', '#0284C7'],
   amber: ['#B45309', '#C2410C', '#BE185D'],
   glacier: ['#0369A1', '#1D4ED8', '#4338CA'],
@@ -66,6 +69,49 @@ function setupPalettePicker() {
   if (select) {
     select.addEventListener('change', (event) => {
       applyPalette(event.target.value);
+    });
+  }
+}
+
+function applyMovingGradient(enabled, { persist = true } = {}) {
+  const isEnabled = Boolean(enabled);
+  document.documentElement.dataset.movingGradient = String(isEnabled);
+
+  const toggle = document.getElementById('moving-gradient-toggle');
+  if (toggle) {
+    if (toggle.checked !== isEnabled) {
+      toggle.checked = isEnabled;
+    }
+    if (!('switch' in HTMLInputElement.prototype)) {
+      toggle.setAttribute('role', 'switch');
+      toggle.setAttribute('aria-checked', String(isEnabled));
+    }
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem(MOVING_GRADIENT_STORAGE_KEY, String(isEnabled));
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+}
+
+function setupMovingGradientToggle() {
+  const toggle = document.getElementById('moving-gradient-toggle');
+  let initialEnabled = false;
+
+  try {
+    initialEnabled = localStorage.getItem(MOVING_GRADIENT_STORAGE_KEY) === 'true';
+  } catch {
+    // Ignore storage read errors
+  }
+
+  applyMovingGradient(initialEnabled, { persist: false });
+
+  if (toggle) {
+    toggle.addEventListener('change', (event) => {
+      applyMovingGradient(event.target.checked);
     });
   }
 }
@@ -285,6 +331,7 @@ function setupPointerParallax() {
 }
 
 setupPalettePicker();
+setupMovingGradientToggle();
 setupStickyHeaderFallback();
 const scheduleMotionUpdate = setupScrollTelemetryAndFallback();
 setupIntensityControls(scheduleMotionUpdate);

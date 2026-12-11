@@ -21,6 +21,7 @@
     <div class="ambient-orb ambient-orb-blue"></div>
     <div class="ambient-orb ambient-orb-purple"></div>
     <div class="ambient-orb ambient-orb-pink"></div>
+    <div class="ambient-silk-wave"></div>
     <div class="ambient-grain"></div>
   </div>
 
@@ -49,6 +50,14 @@
               <span class="palette-dot dot-atmospheric" aria-hidden="true"></span>
               <span class="palette-option-name">Atmospheric</span>
             </option>
+            <option value="mint-breeze">
+              <span class="palette-dot dot-mint-breeze" aria-hidden="true"></span>
+              <span class="palette-option-name">Mint Breeze</span>
+            </option>
+            <option value="ocean-depths">
+              <span class="palette-dot dot-ocean-depths" aria-hidden="true"></span>
+              <span class="palette-option-name">Ocean Depths</span>
+            </option>
             <option value="emerald">
               <span class="palette-dot dot-emerald" aria-hidden="true"></span>
               <span class="palette-option-name">Emerald</span>
@@ -67,6 +76,16 @@
             </option>
           </select>
         </div>
+
+        <label class="motion-switch" for="moving-gradient-toggle" title="Toggle moving gradient">
+          <svg class="motion-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0"/>
+            <path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0" opacity="0.55"/>
+          </svg>
+          <span class="motion-switch-text">Flow</span>
+          <span class="visually-hidden"> moving gradient</span>
+          <input id="moving-gradient-toggle" class="motion-switch-input" type="checkbox" switch>
+        </label>
       </div>
     </header>
   </div>
@@ -76,15 +95,15 @@
       <div class="p-layer layer-sky" data-depth="0.12" aria-hidden="true">
         <div class="p-layer-inner">
           <svg class="horizon-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
-            <circle cx="720" cy="360" r="240" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-            <circle cx="720" cy="360" r="370" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="6 10"/>
-            <circle cx="720" cy="360" r="520" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <circle cx="240" cy="145" r="2.2" fill="rgba(255,255,255,0.58)"/>
-            <circle cx="420" cy="96" r="1.8" fill="rgba(255,255,255,0.44)"/>
-            <circle cx="1010" cy="118" r="2.4" fill="rgba(255,255,255,0.62)"/>
-            <circle cx="1210" cy="195" r="1.6" fill="rgba(255,255,255,0.46)"/>
-            <circle cx="885" cy="72" r="1.4" fill="rgba(255,255,255,0.42)"/>
-            <circle cx="545" cy="168" r="1.5" fill="rgba(255,255,255,0.38)"/>
+            <circle cx="720" cy="360" r="240" fill="none" stroke="var(--orbital-stroke)" stroke-width="1"/>
+            <circle cx="720" cy="360" r="370" fill="none" stroke="var(--orbital-stroke)" stroke-width="1" stroke-dasharray="6 10" opacity="0.72"/>
+            <circle cx="720" cy="360" r="520" fill="none" stroke="var(--orbital-stroke)" stroke-width="1" opacity="0.45"/>
+            <circle cx="240" cy="145" r="2.2" fill="var(--star-fill)"/>
+            <circle cx="420" cy="96" r="1.8" fill="var(--star-fill)" opacity="0.8"/>
+            <circle cx="1010" cy="118" r="2.4" fill="var(--star-fill)"/>
+            <circle cx="1210" cy="195" r="1.6" fill="var(--star-fill)" opacity="0.82"/>
+            <circle cx="885" cy="72" r="1.4" fill="var(--star-fill)" opacity="0.76"/>
+            <circle cx="545" cy="168" r="1.5" fill="var(--star-fill)" opacity="0.72"/>
           </svg>
         </div>
       </div>
@@ -92,8 +111,8 @@
       <div class="p-layer layer-far" data-depth="0.28" aria-hidden="true">
         <div class="p-layer-inner">
           <svg class="horizon-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
-            <path d="M0 760 L0 475 L195 395 L370 448 L575 340 L780 432 L980 326 L1200 412 L1440 355 L1440 760 Z" fill="var(--surface-bright)" opacity="0.46"/>
-            <path d="M0 475 L195 395 L370 448 L575 340 L780 432 L980 326 L1200 412 L1440 355" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+            <path d="M0 760 L0 475 L195 395 L370 448 L575 340 L780 432 L980 326 L1200 412 L1440 355 L1440 760 Z" fill="var(--mountain-far)" opacity="0.46"/>
+            <path d="M0 475 L195 395 L370 448 L575 340 L780 432 L980 326 L1200 412 L1440 355" fill="none" stroke="var(--ridge-stroke)" stroke-width="1.5" opacity="0.82"/>
           </svg>
         </div>
       </div>
@@ -108,10 +127,10 @@
       <div class="p-layer layer-mid" data-depth="0.72" aria-hidden="true">
         <div class="p-layer-inner">
           <svg class="horizon-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
-            <path d="M0 760 L0 545 L160 475 L345 538 L530 458 L715 548 L920 442 L1130 532 L1310 472 L1440 520 L1440 760 Z" fill="var(--surface-container)" opacity="0.74"/>
-            <path d="M0 545 L160 475 L345 538 L530 458 L715 548 L920 442 L1130 532 L1310 472 L1440 520" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-            <polygon points="530,458 715,548 560,760 410,760" fill="rgba(255,255,255,0.06)"/>
-            <polygon points="920,442 1130,532 980,760 830,760" fill="rgba(255,255,255,0.05)"/>
+            <path d="M0 760 L0 545 L160 475 L345 538 L530 458 L715 548 L920 442 L1130 532 L1310 472 L1440 520 L1440 760 Z" fill="var(--mountain-mid)" opacity="0.76"/>
+            <path d="M0 545 L160 475 L345 538 L530 458 L715 548 L920 442 L1130 532 L1310 472 L1440 520" fill="none" stroke="var(--ridge-stroke)" stroke-width="1.5"/>
+            <polygon points="530,458 715,548 560,760 410,760" fill="var(--prism-fill)"/>
+            <polygon points="920,442 1130,532 980,760 830,760" fill="var(--prism-fill)" opacity="0.82"/>
           </svg>
         </div>
       </div>
@@ -119,8 +138,8 @@
       <div class="p-layer layer-near" data-depth="1" aria-hidden="true">
         <div class="p-layer-inner">
           <svg class="horizon-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice">
-            <path d="M0 760 L0 605 L210 536 L440 622 L690 562 L945 636 L1220 548 L1440 606 L1440 760 Z" fill="var(--surface-lowest)"/>
-            <path d="M0 605 L210 536 L440 622 L690 562 L945 636 L1220 548 L1440 606" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1.5"/>
+            <path d="M0 760 L0 605 L210 536 L440 622 L690 562 L945 636 L1220 548 L1440 606 L1440 760 Z" fill="var(--mountain-near)"/>
+            <path d="M0 605 L210 536 L440 622 L690 562 L945 636 L1220 548 L1440 606" fill="none" stroke="var(--ridge-stroke)" stroke-width="1.5" opacity="0.92"/>
           </svg>
         </div>
       </div>
@@ -140,7 +159,7 @@
           </div>
           <svg class="depth-diagram" viewBox="0 0 320 96" fill="none" aria-hidden="true">
             <path d="M8 72 Q80 28 160 56 T312 36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M8 86 Q92 48 176 70 T312 52" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M8 86 Q92 48 176 70 T312 52" stroke="var(--secondary)" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
           </svg>
           <p class="card-copy">Background surfaces drift gently against page motion, establishing quiet spatial distance behind interactive controls.</p>
         </article>
@@ -173,8 +192,8 @@
             <span class="depth-meta">Blur 40px · Speed 1.6x</span>
           </div>
           <svg class="depth-diagram" viewBox="0 0 320 96" fill="none" aria-hidden="true">
-            <polygon points="36,80 128,18 220,80" stroke="currentColor" stroke-width="2" fill="rgba(255,255,255,0.08)"/>
-            <polygon points="116,80 198,26 284,80" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="rgba(255,255,255,0.05)"/>
+            <polygon points="36,80 128,18 220,80" stroke="currentColor" stroke-width="2" fill="var(--prism-fill)"/>
+            <polygon points="116,80 198,26 284,80" stroke="var(--secondary)" stroke-width="1.5" fill="var(--prism-fill)" opacity="0.8"/>
           </svg>
           <p class="card-copy">Foreground glass cards accelerate across the viewport using GPU-composited transforms without triggering layout reflow.</p>
         </article>

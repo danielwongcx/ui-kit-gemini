@@ -8,8 +8,8 @@ A project-scoped **Gemini + Antigravity** UI design kit bundling Google's design
 
 Standalone, zero-dependency showcases of the **Atmospheric Glass** design system live in the repository root:
 
-- [`index.html`](index.html) / [`styles.css`](styles.css) / [`app.js`](app.js) — Compact header with 5 live color palettes (`Atmospheric`, `Emerald`, `Solar Amber`, `Glacier`, `Crimson Dusk`), live weather display, surface blur/alpha lab, interactive station list, native `<dialog>` modal, and copyable token grid.
-- [`parallax.html`](parallax.html) / [`parallax.css`](parallax.css) / [`parallax.js`](parallax.js) — Multi-plane CSS scroll-driven parallax showcase (`view-timeline` / `scroll()` with `IntersectionObserver` fallback, 5-layer horizon, 3-speed velocity columns, opposing horizontal drift ribbons, and shared palette persistence).
+- [`index.html`](index.html) / [`styles.css`](styles.css) / [`app.js`](app.js) — Compact header with 7 live color palettes (`Atmospheric`, `Mint Breeze`, `Ocean Depths`, `Emerald`, `Solar Amber`, `Glacier`, `Crimson Dusk`), a Flow moving gradient toggle, live weather display, surface blur/alpha lab, interactive station list, native `<dialog>` modal, and copyable token grid.
+- [`parallax.html`](parallax.html) / [`parallax.css`](parallax.css) / [`parallax.js`](parallax.js) — Multi-plane CSS scroll-driven parallax showcase (`view-timeline` / `scroll()` with `IntersectionObserver` fallback, 5-layer horizon, 3-speed velocity columns, opposing horizontal drift ribbons, and shared palette & moving-gradient persistence).
 
 ```bash
 npm run preview                        # Serve locally at http://localhost:4173

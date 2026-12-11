@@ -19,6 +19,7 @@
     <div class="ambient-orb ambient-orb-blue"></div>
     <div class="ambient-orb ambient-orb-purple"></div>
     <div class="ambient-orb ambient-orb-pink"></div>
+    <div class="ambient-silk-wave"></div>
     <div class="ambient-grain"></div>
   </div>
 
@@ -47,6 +48,14 @@
               <span class="palette-dot dot-atmospheric" aria-hidden="true"></span>
               <span class="palette-option-name">Atmospheric</span>
             </option>
+            <option value="mint-breeze">
+              <span class="palette-dot dot-mint-breeze" aria-hidden="true"></span>
+              <span class="palette-option-name">Mint Breeze</span>
+            </option>
+            <option value="ocean-depths">
+              <span class="palette-dot dot-ocean-depths" aria-hidden="true"></span>
+              <span class="palette-option-name">Ocean Depths</span>
+            </option>
             <option value="emerald">
               <span class="palette-dot dot-emerald" aria-hidden="true"></span>
               <span class="palette-option-name">Emerald</span>
@@ -65,6 +74,16 @@
             </option>
           </select>
         </div>
+
+        <label class="motion-switch" for="moving-gradient-toggle" title="Toggle moving gradient">
+          <svg class="motion-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0"/>
+            <path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0" opacity="0.55"/>
+          </svg>
+          <span class="motion-switch-text">Flow</span>
+          <span class="visually-hidden"> moving gradient</span>
+          <input id="moving-gradient-toggle" class="motion-switch-input" type="checkbox" switch>
+        </label>
 
         <fieldset class="unit-toggle">
           <legend class="visually-hidden">Temperature unit</legend>

@@ -163,6 +163,44 @@ const PALETTES = {
       { id: 'canvas-accent', name: 'canvas-accent', hex: '#DB2777' },
     ],
   },
+  'mint-breeze': {
+    id: 'mint-breeze',
+    name: 'Mint Breeze',
+    faviconStops: ['#B8F2D6', '#3ED3A4', '#0E8F6E'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#E8FFF1' },
+      { id: 'surface-container', name: 'surface-container', hex: '#D5F8E5' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#9DE8C8' },
+      { id: 'on-surface', name: 'on-surface', hex: '#0B3A2F' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#195647' },
+      { id: 'primary', name: 'primary', hex: '#062C23' },
+      { id: 'secondary', name: 'secondary', hex: '#0E6E56' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#B8F2D6' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#C6F5DE' },
+      { id: 'error', name: 'error', hex: '#93000A' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#3ED3A4' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#0E8F6E' },
+    ],
+  },
+  'ocean-depths': {
+    id: 'ocean-depths',
+    name: 'Ocean Depths',
+    faviconStops: ['#062A4A', '#0D7F7B', '#36D9C6'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#062A4A' },
+      { id: 'surface-container', name: 'surface-container', hex: '#0B4666' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#0D7F7B' },
+      { id: 'on-surface', name: 'on-surface', hex: '#D7F9EE' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#A8DED4' },
+      { id: 'primary', name: 'primary', hex: '#FFFFFF' },
+      { id: 'secondary', name: 'secondary', hex: '#36D9C6' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#0D5C66' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#041C33' },
+      { id: 'error', name: 'error', hex: '#FFB4AB' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#36D9C6' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#062A4A' },
+    ],
+  },
   emerald: {
     id: 'emerald',
     name: 'Emerald',
@@ -806,8 +844,54 @@ function setupStickyHeaderFallback() {
   observer.observe(sentinel);
 }
 
+const MOVING_GRADIENT_STORAGE_KEY = 'ui-kit-gemini-moving-gradient';
+
+function applyMovingGradient(enabled, { persist = true } = {}) {
+  const isEnabled = Boolean(enabled);
+  document.documentElement.dataset.movingGradient = String(isEnabled);
+
+  const toggle = document.getElementById('moving-gradient-toggle');
+  if (toggle) {
+    if (toggle.checked !== isEnabled) {
+      toggle.checked = isEnabled;
+    }
+    if (!('switch' in HTMLInputElement.prototype)) {
+      toggle.setAttribute('role', 'switch');
+      toggle.setAttribute('aria-checked', String(isEnabled));
+    }
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem(MOVING_GRADIENT_STORAGE_KEY, String(isEnabled));
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+}
+
+function setupMovingGradientToggle() {
+  const toggle = document.getElementById('moving-gradient-toggle');
+  let initialEnabled = false;
+
+  try {
+    initialEnabled = localStorage.getItem(MOVING_GRADIENT_STORAGE_KEY) === 'true';
+  } catch {
+    // Ignore storage read errors
+  }
+
+  applyMovingGradient(initialEnabled, { persist: false });
+
+  if (toggle) {
+    toggle.addEventListener('change', (event) => {
+      applyMovingGradient(event.target.checked);
+    });
+  }
+}
+
 renderWeather();
 setupPalettePicker();
+setupMovingGradientToggle();
 setupTabs();
 setupGlassLab();
 setupStationFilter();
