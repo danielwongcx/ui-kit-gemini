@@ -1,0 +1,460 @@
+:root {
+  --parallax-scale: 1;
+}
+
+/* Top scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 40;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: grow-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+.parallax-main {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-block-end: 64px;
+}
+
+.parallax-section {
+  max-inline-size: 1160px;
+  inline-size: 100%;
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Chapter 1: 5-Plane Mountain & Glass Horizon */
+.horizon-stage {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: min(86dvh, 720px);
+  overflow: clip;
+  view-timeline: --horizon-stage block;
+}
+
+.p-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.p-layer-inner {
+  inline-size: 100%;
+  block-size: 100%;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .p-layer-inner {
+    will-change: transform;
+  }
+}
+
+.layer-sky {
+  z-index: 1;
+  --p-travel: -30px;
+}
+
+.layer-far {
+  z-index: 2;
+  --p-travel: -70px;
+}
+
+.layer-title {
+  z-index: 3;
+  --p-travel: 80px;
+  pointer-events: auto;
+}
+
+.layer-mid {
+  z-index: 4;
+  --p-travel: -130px;
+}
+
+.layer-near {
+  z-index: 5;
+  --p-travel: -200px;
+}
+
+.horizon-svg {
+  display: block;
+  inline-size: 106%;
+  block-size: 108%;
+  margin-inline-start: -3%;
+  margin-block-start: -2%;
+  color: var(--primary);
+}
+
+.horizon-copy-pocket {
+  max-inline-size: 760px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 12px;
+  padding: clamp(4rem, 10dvh, 6.5rem) var(--container-padding) 0;
+}
+
+.horizon-lead {
+  max-inline-size: 52ch;
+  font-size: var(--text-body);
+  color: var(--on-surface);
+  text-shadow: 0 2px 12px rgba(6, 14, 32, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes horizon-drift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, calc(var(--p-travel) * var(--parallax-scale)), 0);
+      }
+    }
+
+    .p-layer {
+      animation: horizon-drift linear both;
+      animation-timeline: --horizon-stage;
+      animation-range: exit-crossing 0% exit 100%;
+    }
+  }
+}
+
+/* Chapter 2: 3-Speed Frosted Depth Columns */
+.depth-stage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  padding-block: 56px;
+  view-timeline: --depth-stage block;
+  overflow: clip;
+}
+
+.depth-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+}
+
+.depth-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.depth-meta {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+
+.depth-diagram {
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--primary);
+}
+
+.telemetry-list {
+  display: flex;
+  flex-direction: column;
+  border-block: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.telemetry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 10px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.telemetry-row:first-child {
+  border-block-start: 0;
+}
+
+.telemetry-row dt {
+  font-size: var(--text-sm);
+  color: var(--on-surface-variant);
+}
+
+.telemetry-row dd {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes depth-drift {
+      from {
+        transform: translate3d(0, calc(var(--d-from) * var(--parallax-scale)), 0);
+      }
+      to {
+        transform: translate3d(0, calc(var(--d-to) * var(--parallax-scale)), 0);
+      }
+    }
+
+    .depth-card[data-speed="slow"] {
+      --d-from: -36px;
+      --d-to: 36px;
+    }
+
+    .depth-card[data-speed="base"] {
+      --d-from: 0px;
+      --d-to: 0px;
+    }
+
+    .depth-card[data-speed="fast"] {
+      --d-from: 72px;
+      --d-to: -72px;
+    }
+
+    .depth-card {
+      animation: depth-drift linear both;
+      animation-timeline: --depth-stage;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* Chapter 3: Opposing Horizontal Counter-Drift Ribbon */
+.layers-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.intensity-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--glass-border);
+  gap: 2px;
+}
+
+.intensity-toggle input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  pointer-events: none;
+}
+
+.intensity-toggle label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 36px;
+  padding: 6px 14px;
+  border-radius: calc(var(--radius-xl) - 4px);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--on-surface);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo);
+}
+
+.intensity-toggle input:checked + label {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.intensity-toggle input:focus-visible + label {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.ribbon-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block: 12px;
+  view-timeline: --ribbon-stage block;
+  overflow: clip;
+  --ribbon-shift: 6%;
+}
+
+.ribbon-track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ribbon-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+}
+
+.ribbon-tile-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ribbon-tile-meta {
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ribbon-drift-right {
+      from {
+        transform: translate3d(calc(var(--ribbon-shift) * -1 * var(--parallax-scale)), 0, 0);
+      }
+      to {
+        transform: translate3d(calc(var(--ribbon-shift) * var(--parallax-scale)), 0, 0);
+      }
+    }
+
+    @keyframes ribbon-drift-left {
+      from {
+        transform: translate3d(calc(var(--ribbon-shift) * var(--parallax-scale)), 0, 0);
+      }
+      to {
+        transform: translate3d(calc(var(--ribbon-shift) * -1 * var(--parallax-scale)), 0, 0);
+      }
+    }
+
+    .ribbon-track-left {
+      animation: ribbon-drift-right linear both;
+      animation-timeline: --ribbon-stage;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .ribbon-track-right {
+      animation: ribbon-drift-left linear both;
+      animation-timeline: --ribbon-stage;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* Chapter 4: Closing Horizon Band */
+.closing-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+}
+
+.closing-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.closing-cta {
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .p-layer,
+  .p-layer-inner,
+  .depth-card,
+  .ribbon-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .depth-stage {
+    grid-template-columns: 1fr;
+    padding-block: 12px;
+  }
+
+  .ribbon-stage {
+    --ribbon-shift: 3%;
+  }
+
+  .ribbon-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .closing-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .parallax-main {
+    gap: 48px;
+    padding-block-end: 48px;
+  }
+
+  .parallax-section {
+    padding-inline: 16px;
+  }
+
+  .horizon-stage {
+    min-block-size: min(74dvh, 520px);
+  }
+
+  .horizon-copy-pocket {
+    padding: 3rem 16px 0;
+  }
+
+  .ribbon-track {
+    grid-template-columns: 1fr;
+  }
+
+  .closing-panel {
+    padding: 24px;
+  }
+}
