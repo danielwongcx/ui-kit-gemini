@@ -8,9 +8,9 @@ A project-scoped **Gemini + Antigravity** UI design kit bundling Google's design
 
 A standalone, zero-dependency showcase of the **Atmospheric Glass** design system lives in the repository root:
 
-- [`index.html`](index.html) — Semantic HTML5 layout, live weather display, surface lab, token grid, and native `<dialog>` modal.
-- [`styles.css`](styles.css) — Design tokens, frosted glass surfaces (`blur(20px)` / `blur(40px)`), sticky scroll-state header, top-layer transitions, and responsive breakpoints.
-- [`app.js`](app.js) — City switcher, `°C`/`°F` unit conversion, live blur/alpha lab controls, station filter, clipboard copy feedback, and progressive-enhancement fallbacks.
+- [`index.html`](index.html) — Semantic HTML5 layout, header color palette picker, live weather display, surface lab, token grid, and native `<dialog>` modal.
+- [`styles.css`](styles.css) — Five CSS palette themes (`Atmospheric`, `Emerald`, `Solar Amber`, `Glacier`, `Crimson Dusk`), frosted glass surfaces (`blur(20px)` / `blur(40px)`), sticky scroll-state header, customizable `<select>` picker, top-layer transitions, and responsive breakpoints.
+- [`app.js`](app.js) — Header palette switching with `localStorage` persistence, dynamic token swatches & favicon, city switcher, `°C`/`°F` unit conversion, live blur/alpha lab controls, station filter, clipboard copy feedback, and progressive-enhancement fallbacks.
 
 ```bash
 npm run preview                        # Serve locally at http://localhost:4173

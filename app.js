@@ -141,20 +141,105 @@ const STATIONS = [
   { id: 'vancouver', name: 'Vancouver', condition: 'Crisp harbor breeze', tempC: 15 },
 ];
 
-const SWATCHES = [
-  { id: 'surface', name: 'surface', hex: '#0b1326' },
-  { id: 'surface-container', name: 'surface-container', hex: '#171f33' },
-  { id: 'surface-bright', name: 'surface-bright', hex: '#31394d' },
-  { id: 'on-surface', name: 'on-surface', hex: '#dae2fd' },
-  { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#c4c7c8' },
-  { id: 'primary', name: 'primary', hex: '#ffffff' },
-  { id: 'secondary', name: 'secondary', hex: '#adc9eb' },
-  { id: 'secondary-container', name: 'secondary-container', hex: '#304b68' },
-  { id: 'tertiary-container', name: 'tertiary-container', hex: '#ffd8e7' },
-  { id: 'error', name: 'error', hex: '#ffb4ab' },
-  { id: 'canvas-blue', name: 'canvas-blue', hex: '#1E3A8A' },
-  { id: 'canvas-pink', name: 'canvas-pink', hex: '#DB2777' },
-];
+const PALETTE_STORAGE_KEY = 'ui-kit-gemini-palette';
+
+const PALETTES = {
+  atmospheric: {
+    id: 'atmospheric',
+    name: 'Atmospheric',
+    faviconStops: ['#1E3A8A', '#7E22CE', '#DB2777'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#0b1326' },
+      { id: 'surface-container', name: 'surface-container', hex: '#171f33' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#31394d' },
+      { id: 'on-surface', name: 'on-surface', hex: '#dae2fd' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#c4c7c8' },
+      { id: 'primary', name: 'primary', hex: '#ffffff' },
+      { id: 'secondary', name: 'secondary', hex: '#adc9eb' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#304b68' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#ffd8e7' },
+      { id: 'error', name: 'error', hex: '#ffb4ab' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#1E3A8A' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#DB2777' },
+    ],
+  },
+  emerald: {
+    id: 'emerald',
+    name: 'Emerald',
+    faviconStops: ['#0F766E', '#059669', '#0284C7'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#061816' },
+      { id: 'surface-container', name: 'surface-container', hex: '#0f2c27' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#214a43' },
+      { id: 'on-surface', name: 'on-surface', hex: '#d6f5ee' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#b7d8d0' },
+      { id: 'primary', name: 'primary', hex: '#ffffff' },
+      { id: 'secondary', name: 'secondary', hex: '#7ce6d2' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#154e46' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#c7f9cc' },
+      { id: 'error', name: 'error', hex: '#ffb4ab' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#0F766E' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#0284C7' },
+    ],
+  },
+  amber: {
+    id: 'amber',
+    name: 'Solar Amber',
+    faviconStops: ['#B45309', '#C2410C', '#BE185D'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#1a100b' },
+      { id: 'surface-container', name: 'surface-container', hex: '#2e1d15' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#4d3326' },
+      { id: 'on-surface', name: 'on-surface', hex: '#fde8d7' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#dfc0aa' },
+      { id: 'primary', name: 'primary', hex: '#ffffff' },
+      { id: 'secondary', name: 'secondary', hex: '#f6c28b' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#5c3318' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#ffd6e0' },
+      { id: 'error', name: 'error', hex: '#ffb4ab' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#B45309' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#BE185D' },
+    ],
+  },
+  glacier: {
+    id: 'glacier',
+    name: 'Glacier',
+    faviconStops: ['#0369A1', '#1D4ED8', '#4338CA'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#071321' },
+      { id: 'surface-container', name: 'surface-container', hex: '#12263f' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#243f60' },
+      { id: 'on-surface', name: 'on-surface', hex: '#dceeff' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#b6d1ea' },
+      { id: 'primary', name: 'primary', hex: '#ffffff' },
+      { id: 'secondary', name: 'secondary', hex: '#93d5ff' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#1b446c' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#d8e2ff' },
+      { id: 'error', name: 'error', hex: '#ffb4ab' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#0369A1' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#4338CA' },
+    ],
+  },
+  crimson: {
+    id: 'crimson',
+    name: 'Crimson Dusk',
+    faviconStops: ['#9F1239', '#7E22CE', '#3730A3'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#180b16' },
+      { id: 'surface-container', name: 'surface-container', hex: '#2d1629' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#492643' },
+      { id: 'on-surface', name: 'on-surface', hex: '#f7dcf0' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#d9b8d0' },
+      { id: 'primary', name: 'primary', hex: '#ffffff' },
+      { id: 'secondary', name: 'secondary', hex: '#f3a8cc' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#5c1e44' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#e9d5ff' },
+      { id: 'error', name: 'error', hex: '#ffb4ab' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#9F1239' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#3730A3' },
+    ],
+  },
+};
 
 const MOODS = [
   { key: 'dusk', label: 'Aurora dusk' },
@@ -166,6 +251,7 @@ const state = {
   cityId: 'sf',
   stationId: 'sf',
   unit: 'C',
+  paletteId: 'atmospheric',
   moodIndex: 0,
   blurPx: 20,
   alphaPct: 10,
@@ -421,11 +507,28 @@ function setupMoodButton() {
   });
 }
 
+function updateFavicon(stops) {
+  const favicon = document.getElementById('page-favicon');
+  if (!favicon || !stops || stops.length < 3) return;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">` +
+    `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0%" stop-color="${stops[0]}"/>` +
+    `<stop offset="50%" stop-color="${stops[1]}"/>` +
+    `<stop offset="100%" stop-color="${stops[2]}"/>` +
+    `</linearGradient></defs>` +
+    `<rect width="32" height="32" rx="8" fill="url(#g)"/>` +
+    `<circle cx="16" cy="16" r="7" fill="rgba(255,255,255,0.28)" stroke="#fff" stroke-width="1.5"/>` +
+    `</svg>`;
+  favicon.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(svg)}`);
+}
+
 function renderSwatches() {
   const grid = document.getElementById('swatch-grid');
   grid.replaceChildren();
+  const palette = PALETTES[state.paletteId] || PALETTES.atmospheric;
 
-  SWATCHES.forEach((swatch) => {
+  palette.swatches.forEach((swatch) => {
     const card = document.createElement('article');
     card.className = 'glass-card glass-standard swatch-card';
 
@@ -477,6 +580,51 @@ function renderSwatches() {
     card.append(preview, footer);
     grid.append(card);
   });
+}
+
+function applyPalette(paletteId, { persist = true } = {}) {
+  const validId = Object.hasOwn(PALETTES, paletteId) ? paletteId : 'atmospheric';
+  const palette = PALETTES[validId];
+  state.paletteId = validId;
+  document.documentElement.dataset.palette = validId;
+
+  const select = document.getElementById('palette-select');
+  if (select && select.value !== validId) {
+    select.value = validId;
+  }
+
+  updateFavicon(palette.faviconStops);
+  renderSwatches();
+
+  if (persist) {
+    try {
+      localStorage.setItem(PALETTE_STORAGE_KEY, validId);
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }
+}
+
+function setupPalettePicker() {
+  const select = document.getElementById('palette-select');
+  let initialPalette = 'atmospheric';
+
+  try {
+    const saved = localStorage.getItem(PALETTE_STORAGE_KEY);
+    if (saved && Object.hasOwn(PALETTES, saved)) {
+      initialPalette = saved;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+
+  applyPalette(initialPalette, { persist: false });
+
+  if (select) {
+    select.addEventListener('change', (event) => {
+      applyPalette(event.target.value);
+    });
+  }
 }
 
 /* Copy button + Invoker Commands + legacy clipboard fallback */
@@ -659,7 +807,7 @@ function setupStickyHeaderFallback() {
 }
 
 renderWeather();
-renderSwatches();
+setupPalettePicker();
 setupTabs();
 setupGlassLab();
 setupStationFilter();
