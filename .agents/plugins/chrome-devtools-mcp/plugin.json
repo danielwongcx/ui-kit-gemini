@@ -1,0 +1,5 @@
+{
+  "name": "chrome-devtools-mcp",
+  "description": "Project-scoped Chrome DevTools MCP server for accessibility auditing and browser debugging.",
+  "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+}

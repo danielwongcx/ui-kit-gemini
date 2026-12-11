@@ -1,0 +1,19 @@
+{
+  "name": "ui-kit-gemini",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gemini + Antigravity UI design kit with Google design skills, DESIGN.md (Atmospheric Glass), Modern Web Guidance, and Chrome DevTools MCP.",
+  "scripts": {
+    "preview": "python3 -m http.server 4173",
+    "design:lint": "design.md lint DESIGN.md",
+    "design:diff": "design.md diff",
+    "web-guidance": "modern-web-guidance",
+    "skills:list": "npx -y skills@latest list",
+    "skills:update": "npx -y skills@latest update -p"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.5.0",
+    "chrome-devtools-mcp": "^1.16.0",
+    "modern-web-guidance": "^1.0.4"
+  }
+}

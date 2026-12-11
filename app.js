@@ -1,0 +1,668 @@
+const WEATHER_ICONS = {
+  'partly-cloudy': `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/>
+      <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>
+      <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>
+    </svg>`,
+  'clear-sky': `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+      <path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+    </svg>`,
+  'mist-rain': `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+      <path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>
+    </svg>`,
+  'crisp-wind': `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+    </svg>`,
+};
+
+const CITIES = {
+  sf: {
+    id: 'sf',
+    name: 'San Francisco',
+    updated: 'Updated 14:20 local time',
+    icon: 'partly-cloudy',
+    tempC: 18,
+    feelsLikeC: 17,
+    highC: 20,
+    lowC: 12,
+    condition: 'Partly cloudy',
+    humidity: 64,
+    dewPointC: 11,
+    windKmh: 19,
+    windNote: 'West sea breeze',
+    uv: 5,
+    uvNote: 'Moderate exposure',
+    visibilityKm: 16,
+    visibilityNote: 'Clear coastal air',
+    mood: 'dusk',
+    hourly: [
+      { time: '15:00', icon: 'partly-cloudy', tempC: 19 },
+      { time: '16:00', icon: 'clear-sky', tempC: 20 },
+      { time: '17:00', icon: 'partly-cloudy', tempC: 18 },
+      { time: '18:00', icon: 'crisp-wind', tempC: 16 },
+      { time: '19:00', icon: 'crisp-wind', tempC: 14 },
+    ],
+  },
+  tokyo: {
+    id: 'tokyo',
+    name: 'Tokyo',
+    updated: 'Updated 07:20 local time',
+    icon: 'clear-sky',
+    tempC: 23,
+    feelsLikeC: 23,
+    highC: 26,
+    lowC: 17,
+    condition: 'Clear sky',
+    humidity: 52,
+    dewPointC: 13,
+    windKmh: 11,
+    windNote: 'Light harbor drift',
+    uv: 7,
+    uvNote: 'High midday index',
+    visibilityKm: 20,
+    visibilityNote: 'Sharp horizon view',
+    mood: 'rose',
+    hourly: [
+      { time: '08:00', icon: 'clear-sky', tempC: 23 },
+      { time: '09:00', icon: 'clear-sky', tempC: 24 },
+      { time: '10:00', icon: 'clear-sky', tempC: 25 },
+      { time: '11:00', icon: 'partly-cloudy', tempC: 26 },
+      { time: '12:00', icon: 'partly-cloudy', tempC: 25 },
+    ],
+  },
+  reykjavik: {
+    id: 'reykjavik',
+    name: 'Reykjavik',
+    updated: 'Updated 22:20 local time',
+    icon: 'mist-rain',
+    tempC: 7,
+    feelsLikeC: 4,
+    highC: 9,
+    lowC: 3,
+    condition: 'Light coastal mist',
+    humidity: 81,
+    dewPointC: 4,
+    windKmh: 28,
+    windNote: 'Brisk Atlantic gusts',
+    uv: 1,
+    uvNote: 'Low twilight UV',
+    visibilityKm: 11,
+    visibilityNote: 'Passing marine mist',
+    mood: 'cobalt',
+    hourly: [
+      { time: '23:00', icon: 'mist-rain', tempC: 7 },
+      { time: '00:00', icon: 'mist-rain', tempC: 6 },
+      { time: '01:00', icon: 'crisp-wind', tempC: 5 },
+      { time: '02:00', icon: 'crisp-wind', tempC: 4 },
+      { time: '03:00', icon: 'partly-cloudy', tempC: 4 },
+    ],
+  },
+  zurich: {
+    id: 'zurich',
+    name: 'Zurich',
+    updated: 'Updated 23:20 local time',
+    icon: 'crisp-wind',
+    tempC: 13,
+    feelsLikeC: 12,
+    highC: 16,
+    lowC: 8,
+    condition: 'Alpine cloud cover',
+    humidity: 68,
+    dewPointC: 7,
+    windKmh: 14,
+    windNote: 'Gentle valley flow',
+    uv: 2,
+    uvNote: 'Low evening UV',
+    visibilityKm: 18,
+    visibilityNote: 'Calm lake visibility',
+    mood: 'dusk',
+    hourly: [
+      { time: '00:00', icon: 'crisp-wind', tempC: 12 },
+      { time: '01:00', icon: 'crisp-wind', tempC: 11 },
+      { time: '02:00', icon: 'partly-cloudy', tempC: 10 },
+      { time: '03:00', icon: 'partly-cloudy', tempC: 9 },
+      { time: '04:00', icon: 'clear-sky', tempC: 8 },
+    ],
+  },
+};
+
+const STATIONS = [
+  { id: 'sf', name: 'San Francisco', condition: 'Partly cloudy', tempC: 18 },
+  { id: 'tokyo', name: 'Tokyo', condition: 'Clear sky', tempC: 23 },
+  { id: 'reykjavik', name: 'Reykjavik', condition: 'Light coastal mist', tempC: 7 },
+  { id: 'zurich', name: 'Zurich', condition: 'Alpine cloud cover', tempC: 13 },
+  { id: 'vancouver', name: 'Vancouver', condition: 'Crisp harbor breeze', tempC: 15 },
+];
+
+const SWATCHES = [
+  { id: 'surface', name: 'surface', hex: '#0b1326' },
+  { id: 'surface-container', name: 'surface-container', hex: '#171f33' },
+  { id: 'surface-bright', name: 'surface-bright', hex: '#31394d' },
+  { id: 'on-surface', name: 'on-surface', hex: '#dae2fd' },
+  { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#c4c7c8' },
+  { id: 'primary', name: 'primary', hex: '#ffffff' },
+  { id: 'secondary', name: 'secondary', hex: '#adc9eb' },
+  { id: 'secondary-container', name: 'secondary-container', hex: '#304b68' },
+  { id: 'tertiary-container', name: 'tertiary-container', hex: '#ffd8e7' },
+  { id: 'error', name: 'error', hex: '#ffb4ab' },
+  { id: 'canvas-blue', name: 'canvas-blue', hex: '#1E3A8A' },
+  { id: 'canvas-pink', name: 'canvas-pink', hex: '#DB2777' },
+];
+
+const MOODS = [
+  { key: 'dusk', label: 'Aurora dusk' },
+  { key: 'cobalt', label: 'Deep cobalt' },
+  { key: 'rose', label: 'Rose horizon' },
+];
+
+const state = {
+  cityId: 'sf',
+  stationId: 'sf',
+  unit: 'C',
+  moodIndex: 0,
+  blurPx: 20,
+  alphaPct: 10,
+};
+
+function formatTemp(celsius) {
+  const value = state.unit === 'F' ? Math.round((celsius * 9) / 5 + 32) : celsius;
+  return `${value}°`;
+}
+
+function formatWind(kmh) {
+  if (state.unit === 'F') {
+    return `${Math.round(kmh * 0.621371)} mph`;
+  }
+  return `${kmh} km/h`;
+}
+
+function formatDistance(km) {
+  if (state.unit === 'F') {
+    return `${Math.round(km * 0.621371)} mi`;
+  }
+  return `${km} km`;
+}
+
+function renderWeather() {
+  const city = CITIES[state.cityId];
+  const panel = document.getElementById('weather-panel');
+  const tabs = document.querySelectorAll('.city-tab');
+
+  tabs.forEach((tab) => {
+    const selected = tab.dataset.city === state.cityId;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.setAttribute('tabindex', selected ? '0' : '-1');
+    if (selected) {
+      panel.setAttribute('aria-labelledby', tab.id);
+    }
+  });
+
+  document.getElementById('weather-city').textContent = city.name;
+  document.getElementById('weather-time').textContent = city.updated;
+  document.getElementById('weather-hero-icon').innerHTML = WEATHER_ICONS[city.icon];
+  document.getElementById('weather-temp').textContent = formatTemp(city.tempC);
+  document.getElementById('weather-condition').textContent = city.condition;
+  document.getElementById('weather-range').textContent =
+    `Feels like ${formatTemp(city.feelsLikeC)} · High ${formatTemp(city.highC)} · Low ${formatTemp(city.lowC)}`;
+
+  document.getElementById('metric-humidity').textContent = `${city.humidity}%`;
+  document.getElementById('metric-humidity-note').textContent = `Dew point ${formatTemp(city.dewPointC)}`;
+  document.getElementById('metric-wind').textContent = formatWind(city.windKmh);
+  document.getElementById('metric-wind-note').textContent = city.windNote;
+  document.getElementById('metric-uv').textContent = String(city.uv);
+  document.getElementById('metric-uv-note').textContent = city.uvNote;
+  document.getElementById('metric-visibility').textContent = formatDistance(city.visibilityKm);
+  document.getElementById('metric-visibility-note').textContent = city.visibilityNote;
+
+  const hourlyRoot = document.getElementById('weather-hourly');
+  hourlyRoot.replaceChildren();
+  city.hourly.forEach((slot) => {
+    const item = document.createElement('div');
+    item.className = 'hourly-slot';
+
+    const timeEl = document.createElement('span');
+    timeEl.className = 'hourly-time';
+    timeEl.textContent = slot.time;
+
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'hourly-icon';
+    iconWrap.innerHTML = WEATHER_ICONS[slot.icon];
+
+    const tempEl = document.createElement('span');
+    tempEl.className = 'hourly-temp';
+    tempEl.textContent = formatTemp(slot.tempC);
+
+    item.append(timeEl, iconWrap, tempEl);
+    hourlyRoot.append(item);
+  });
+}
+
+function setMood(moodKey) {
+  const index = MOODS.findIndex((m) => m.key === moodKey);
+  state.moodIndex = index >= 0 ? index : 0;
+  const activeMood = MOODS[state.moodIndex];
+  document.body.dataset.mood = activeMood.key;
+  document.getElementById('mood-status').textContent = `Active atmosphere: ${activeMood.label}`;
+}
+
+function setupTabs() {
+  const tablist = document.querySelector('.city-tablist');
+  const tabs = Array.from(tablist.querySelectorAll('.city-tab'));
+
+  function selectTab(tab) {
+    state.cityId = tab.dataset.city;
+    state.stationId = tab.dataset.city;
+    setMood(CITIES[state.cityId].mood);
+    renderWeather();
+    renderStationList(document.getElementById('station-filter').value);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      selectTab(tabs[nextIndex]);
+    });
+  });
+
+  document.querySelectorAll('input[name="temp-unit"]').forEach((radio) => {
+    radio.addEventListener('change', (event) => {
+      if (!event.target.checked) return;
+      state.unit = event.target.value;
+      renderWeather();
+      renderStationList(document.getElementById('station-filter').value);
+    });
+  });
+}
+
+function updateGlassLab({ syncPreset = true } = {}) {
+  const rootStyle = document.documentElement.style;
+  const alphaDecimal = (state.alphaPct / 100).toFixed(2);
+  rootStyle.setProperty('--lab-blur', `${state.blurPx}px`);
+  rootStyle.setProperty('--lab-alpha', alphaDecimal);
+
+  document.getElementById('blur-range').value = String(state.blurPx);
+  document.getElementById('alpha-range').value = String(state.alphaPct);
+  document.getElementById('blur-output').textContent = `${state.blurPx}px`;
+  document.getElementById('alpha-output').textContent = `${state.alphaPct}%`;
+  document.getElementById('lab-level-spec').textContent = `${state.blurPx}px blur · ${state.alphaPct}% white`;
+  document.getElementById('glass-css-code').textContent =
+    `backdrop-filter: blur(${state.blurPx}px); background: rgba(255, 255, 255, ${alphaDecimal});`;
+
+  const stdRadio = document.getElementById('preset-standard');
+  const elevRadio = document.getElementById('preset-elevated');
+  let title = 'Custom glass';
+
+  if (state.blurPx === 20 && state.alphaPct === 10) {
+    title = 'Level 2 standard';
+    if (syncPreset) stdRadio.checked = true;
+  } else if (state.blurPx === 40 && state.alphaPct === 20) {
+    title = 'Level 3 elevated';
+    if (syncPreset) elevRadio.checked = true;
+  } else if (syncPreset) {
+    stdRadio.checked = false;
+    elevRadio.checked = false;
+  }
+
+  document.getElementById('lab-level-title').textContent = title;
+}
+
+function setupGlassLab() {
+  const blurInput = document.getElementById('blur-range');
+  const alphaInput = document.getElementById('alpha-range');
+
+  blurInput.addEventListener('input', () => {
+    state.blurPx = Number(blurInput.value);
+    updateGlassLab();
+  });
+
+  alphaInput.addEventListener('input', () => {
+    state.alphaPct = Number(alphaInput.value);
+    updateGlassLab();
+  });
+
+  document.querySelectorAll('input[name="glass-preset"]').forEach((radio) => {
+    radio.addEventListener('change', (event) => {
+      if (!event.target.checked) return;
+      if (event.target.value === 'standard') {
+        state.blurPx = 20;
+        state.alphaPct = 10;
+      } else {
+        state.blurPx = 40;
+        state.alphaPct = 20;
+      }
+      updateGlassLab({ syncPreset: false });
+    });
+  });
+
+  updateGlassLab();
+}
+
+function renderStationList(query = '') {
+  const normalized = query.trim().toLowerCase();
+  const listEl = document.getElementById('station-list');
+  const statusEl = document.getElementById('station-status');
+  const matches = STATIONS.filter(
+    (s) =>
+      s.name.toLowerCase().includes(normalized) ||
+      s.condition.toLowerCase().includes(normalized)
+  );
+
+  listEl.replaceChildren();
+
+  matches.forEach((station) => {
+    const li = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'list-item-interactive';
+    button.setAttribute('aria-current', String(station.id === state.stationId));
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'station-name';
+    nameSpan.textContent = station.name;
+
+    const detailSpan = document.createElement('span');
+    detailSpan.className = 'station-detail';
+    detailSpan.textContent = `${station.condition} · ${formatTemp(station.tempC)}`;
+
+    button.append(nameSpan, detailSpan);
+    button.addEventListener('click', () => {
+      state.stationId = station.id;
+      if (CITIES[station.id]) {
+        state.cityId = station.id;
+        setMood(CITIES[station.id].mood);
+        renderWeather();
+        statusEl.textContent = `Preview updated to ${station.name}`;
+      } else {
+        statusEl.textContent = `Selected ${station.name}: ${station.condition}, ${formatTemp(station.tempC)}`;
+      }
+      renderStationList(document.getElementById('station-filter').value);
+    });
+
+    li.append(button);
+    listEl.append(li);
+  });
+
+  if (matches.length === 0) {
+    statusEl.textContent = `No stations match "${query.trim()}"`;
+  } else if (normalized) {
+    statusEl.textContent = `Showing ${matches.length} of ${STATIONS.length} stations`;
+  } else {
+    statusEl.textContent = `Showing ${STATIONS.length} stations`;
+  }
+}
+
+function setupStationFilter() {
+  const filterInput = document.getElementById('station-filter');
+  filterInput.addEventListener('input', () => {
+    renderStationList(filterInput.value);
+  });
+  renderStationList('');
+}
+
+function setupMoodButton() {
+  document.getElementById('cycle-mood-btn').addEventListener('click', () => {
+    state.moodIndex = (state.moodIndex + 1) % MOODS.length;
+    setMood(MOODS[state.moodIndex].key);
+  });
+}
+
+function renderSwatches() {
+  const grid = document.getElementById('swatch-grid');
+  grid.replaceChildren();
+
+  SWATCHES.forEach((swatch) => {
+    const card = document.createElement('article');
+    card.className = 'glass-card glass-standard swatch-card';
+
+    const preview = document.createElement('div');
+    preview.className = 'swatch-preview';
+    preview.style.backgroundColor = swatch.hex;
+
+    const footer = document.createElement('div');
+    footer.className = 'swatch-footer';
+
+    const info = document.createElement('div');
+    info.className = 'swatch-info';
+
+    const name = document.createElement('span');
+    name.className = 'swatch-name';
+    name.textContent = swatch.name;
+
+    const hex = document.createElement('code');
+    hex.className = 'swatch-hex';
+    hex.id = `tok-${swatch.id}`;
+    hex.textContent = swatch.hex;
+
+    info.append(name, hex);
+
+    const copyWrap = document.createElement('span');
+    copyWrap.className = 'copy';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-button';
+    btn.setAttribute('command', '--copy');
+    btn.setAttribute('commandfor', hex.id);
+    btn.setAttribute('aria-label', `Copy ${swatch.name} hex`);
+    btn.innerHTML = `
+      <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+      </svg>
+      <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>`;
+
+    const tip = document.createElement('span');
+    tip.className = 'copy-tip';
+    tip.setAttribute('role', 'status');
+
+    copyWrap.append(btn, tip);
+    footer.append(info, copyWrap);
+    card.append(preview, footer);
+    grid.append(card);
+  });
+}
+
+/* Copy button + Invoker Commands + legacy clipboard fallback */
+const copyTimers = new WeakMap();
+let lastCopyAnnouncement = '';
+
+function reportCopy(button, ok) {
+  const tip = button.nextElementSibling;
+  clearTimeout(copyTimers.get(button));
+  button.removeAttribute('data-copied');
+  button.removeAttribute('data-failed');
+
+  let message = ok ? 'Copied' : 'Copy failed';
+  if (message === lastCopyAnnouncement) message += '\u00A0';
+  lastCopyAnnouncement = message;
+
+  tip.textContent = '';
+  void button.offsetWidth;
+  button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+  requestAnimationFrame(() => {
+    tip.textContent = message;
+  });
+
+  copyTimers.set(
+    button,
+    setTimeout(() => {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      tip.textContent = '';
+    }, 2000)
+  );
+}
+
+function legacyCopy(text) {
+  const previousFocus = document.activeElement;
+  const field = Object.assign(document.createElement('textarea'), { value: text });
+  field.setAttribute('readonly', '');
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } finally {
+    field.remove();
+    previousFocus?.focus({ preventScroll: true });
+  }
+}
+
+async function copyTargetText(button, target) {
+  const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+  if (!text) return;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else if (!legacyCopy(text)) {
+      throw new Error('Copy unavailable');
+    }
+    reportCopy(button, true);
+  } catch {
+    if (legacyCopy(text)) {
+      reportCopy(button, true);
+    } else {
+      reportCopy(button, false);
+    }
+  }
+}
+
+/* Top-layer dialog animation & light-dismiss fallbacks */
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+}
+
+async function closeTopLayer(dialog) {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute('data-closing', '');
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 600)),
+      ]);
+    }
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+  dialog.close();
+}
+
+function setupCommandsAndDialog() {
+  const dialog = document.getElementById('glass-modal');
+
+  document.addEventListener(
+    'command',
+    (event) => {
+      if (event.command === '--copy' && event.target && event.source) {
+        copyTargetText(event.source, event.target);
+        return;
+      }
+      if (event.command === 'close' && event.target === dialog && !supportsTopLayerExit()) {
+        event.preventDefault();
+        closeTopLayer(dialog);
+      }
+    },
+    true
+  );
+
+  if (!('CommandEvent' in window) || !('commandForElement' in HTMLButtonElement.prototype)) {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command][commandfor]');
+      if (!button) return;
+      const command = button.getAttribute('command');
+      const target = document.getElementById(button.getAttribute('commandfor'));
+      if (!target) return;
+
+      if (command === '--copy') {
+        copyTargetText(button, target);
+      } else if (command === 'show-modal' && target instanceof HTMLDialogElement && !target.open) {
+        target.showModal();
+      } else if (command === 'close' && target instanceof HTMLDialogElement) {
+        closeTopLayer(target);
+      }
+    });
+  }
+
+  dialog.addEventListener('cancel', (event) => {
+    if (!supportsTopLayerExit()) {
+      event.preventDefault();
+      closeTopLayer(dialog);
+    }
+  });
+
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) {
+        closeTopLayer(dialog);
+      }
+    });
+  }
+}
+
+function setupStickyHeaderFallback() {
+  const shell = document.querySelector('.site-header-shell');
+  const sentinel = document.querySelector('.header-sentinel');
+  if (!shell || !sentinel) return;
+
+  if (window.CSS?.supports?.('container-type: scroll-state')) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      shell.classList.toggle('is-stuck', !entry.isIntersecting);
+    },
+    { threshold: [0] }
+  );
+  observer.observe(sentinel);
+}
+
+renderWeather();
+renderSwatches();
+setupTabs();
+setupGlassLab();
+setupStationFilter();
+setupMoodButton();
+setupCommandsAndDialog();
+setupStickyHeaderFallback();

@@ -1,0 +1,104 @@
+# ui-kit-gemini
+
+A project-scoped **Gemini + Antigravity** UI design kit bundling Google's design skills, the `DESIGN.md` specification (*Atmospheric Glass* starter theme), Modern Web Guidance, and Chrome DevTools MCP — installed strictly inside this repository.
+
+---
+
+## UI Display Page (Pure HTML, CSS, JavaScript)
+
+A standalone, zero-dependency showcase of the **Atmospheric Glass** design system lives in the repository root:
+
+- [`index.html`](index.html) — Semantic HTML5 layout, live weather display, surface lab, token grid, and native `<dialog>` modal.
+- [`styles.css`](styles.css) — Design tokens, frosted glass surfaces (`blur(20px)` / `blur(40px)`), sticky scroll-state header, top-layer transitions, and responsive breakpoints.
+- [`app.js`](app.js) — City switcher, `°C`/`°F` unit conversion, live blur/alpha lab controls, station filter, clipboard copy feedback, and progressive-enhancement fallbacks.
+
+```bash
+npm run preview                        # Serve locally at http://localhost:4173
+```
+
+---
+
+## 1. Starter Design System (`Atmospheric Glass`)
+
+Seeded from [`google-labs-code/design.md` (`examples/atmospheric-glass`)](https://github.com/google-labs-code/design.md/tree/main/examples/atmospheric-glass) with [`@google/design.md`](https://github.com/google-labs-code/design.md) installed as a local `devDependency`:
+
+- `DESIGN.md` — Structured YAML design tokens + human-readable visual guidelines.
+- `design_tokens.json` — Design Tokens Community Group (DTCG) JSON export.
+- `tailwind.config.js` — Tailwind CSS v3 theme extension derived from `DESIGN.md`.
+
+### Useful Scripts
+
+```bash
+npm run preview                        # Serve the pure HTML/CSS/JS display page on port 4173
+npm run design:lint                    # Validate DESIGN.md tokens & WCAG contrast
+npm run design:diff DESIGN.md v2.md    # Diff two DESIGN.md revisions
+npm run web-guidance -- search "popover" # Query Modern Web Guidance CLI
+npm run skills:list                    # List project-installed skills
+npm run skills:update                  # Update project skills from skills-lock.json
+```
+
+---
+
+## 2. Installed Agent Skills (29 Project-Scoped Skills)
+
+All skills are copied into `.agents/skills/` and tracked in `skills-lock.json` (no global installs):
+
+### `google-gemini/demolab` (3 skills)
+- `gemini-frontend-design` — Frontend UI design skill tuned for Gemini models.
+- `deep-research` — Multi-agent research and cited report synthesis.
+- `nano-banana-parallax` — Scroll-driven 2.5D parallax storytelling sites with Playwright QA.
+
+### `google-labs-code/stitch-skills` (16 skills)
+- **Design:** `stitch::code-to-design` (`stitch-code-to-design`), `stitch::extract-design-md` (`stitch-extract-design-md`), `stitch::extract-static-html` (`stitch-extract-static-html`), `stitch::generate-design` (`stitch-generate-design`), `stitch::manage-design-system` (`stitch-manage-design-system`), `stitch::upload-to-stitch` (`stitch-upload-to-stitch`)
+- **Build:** `stitch::react-components` (`stitch-react-components`), `stitch::react-native` (`stitch-react-native`), `react-vite-dashboard`, `remotion`, `shadcn-ui`
+- **Utilities:** `design-md`, `enhance-prompt`, `site-md`, `stitch-loop`, `taste-design`
+
+### `GoogleChrome/modern-web-guidance` (2 skills)
+- `modern-web-guidance` — Token-efficient guidance for 280+ modern HTML/CSS/JS platform features (View Transitions, Anchor Positioning, Popover API, OKLCH, container queries, CWV/INP, accessibility).
+- `chrome-extensions` — Chrome Extension Manifest V3 and Web Store guidance.
+
+### `ChromeDevTools/chrome-devtools-mcp` (8 skills)
+- `a11y-debugging` — Accessibility auditing (semantic HTML, ARIA, focus, keyboard nav, tap targets, contrast).
+- `chrome-devtools`, `chrome-devtools-cli`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting`.
+
+---
+
+## 3. MCP Server Configuration
+
+### Chrome DevTools MCP (Project-Scoped)
+
+Configured via the workspace plugin in `.agents/plugins/chrome-devtools-mcp/`:
+- `.agents/plugins/chrome-devtools-mcp/plugin.json`
+- `.agents/plugins/chrome-devtools-mcp/mcp_config.json`
+
+By default, it runs `npx -y chrome-devtools-mcp@latest` (which launches Chrome automatically). To attach to Antigravity's built-in browser instead, add `"--browser-url=http://127.0.0.1:9222"` to `"args"` in `.agents/plugins/chrome-devtools-mcp/mcp_config.json`.
+
+### Google Stitch MCP (Optional, User-Level Only)
+
+Several Stitch skills (`stitch::generate-design`, `stitch::manage-design-system`, `stitch::upload-to-stitch`, etc.) connect to the remote Stitch MCP server, which requires a personal API key from [stitch.withgoogle.com](https://stitch.withgoogle.com) (**Settings → API Keys**).
+
+Keep API keys **out of git** by adding the `stitch` server to your user-level `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "stitch": {
+      "serverUrl": "https://stitch.googleapis.com/mcp",
+      "headers": {
+        "X-Goog-Api-Key": "YOUR_STITCH_API_KEY"
+      }
+    }
+  }
+}
+```
+
+*(Never commit API keys or secrets into this repository.)*
+
+---
+
+## 4. Reference Guides
+
+- **⑧ Nano Banana Prompting Guide (AI Image Generation):** https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- **⑨ Veo 3.1 Prompting Guide (AI Video Generation):** https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1
+- **⑩ Google AI-Era Visual Identity (Brand Design):** https://design.google/library/google-ai-era-visual-identity
+- **⑪ Responsive Design (web.dev Learn Design):** https://web.dev/learn/design
