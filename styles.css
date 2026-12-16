@@ -1467,7 +1467,7 @@ h3 {
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+  transition: background-color 180ms var(--ease-out-expo), color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
 }
 
 .btn-primary:hover {
@@ -1932,6 +1932,13 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
   }
 }
 
+/* Instant palette swap to avoid light/dark transition contrast flicker */
+:root[data-palette-switching="true"] *,
+:root[data-palette-switching="true"] *::before,
+:root[data-palette-switching="true"] *::after {
+  transition-duration: 0ms !important;
+}
+
 /* Responsive layout */
 @media (max-width: 960px) {
   .weather-stage,
@@ -2044,11 +2051,17 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
     flex: 1 1 200px;
     inline-size: auto;
     min-inline-size: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-header nav::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-list {
     justify-content: flex-start;
-    gap: 2px;
+    gap: 1px;
   }
 
   .site-header:not(:has(.unit-toggle)) .nav-list {
@@ -2057,8 +2070,8 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
 
   .nav-list a {
     min-block-size: 32px;
-    padding-inline: 5px;
-    font-size: 0.8125rem;
+    padding-inline: 2px;
+    font-size: 0.75rem;
   }
 
   .unit-toggle {
@@ -2067,8 +2080,9 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
   }
 
   .unit-toggle label {
-    min-inline-size: 28px;
-    padding: 3px 8px;
+    min-inline-size: 22px;
+    padding: 2px 5px;
+    font-size: 0.75rem;
   }
 
   .page-main {

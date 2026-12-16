@@ -10,6 +10,7 @@ Standalone, zero-dependency showcases of the **Atmospheric Glass** design system
 
 - [`index.html`](index.html) / [`styles.css`](styles.css) / [`app.js`](app.js) — Compact header with 7 live color palettes (`Atmospheric`, `Mint Breeze`, `Ocean Depths`, `Emerald`, `Solar Amber`, `Glacier`, `Crimson Dusk`), a Flow moving gradient toggle, live weather display, surface blur/alpha lab, interactive station list, native `<dialog>` modal, and copyable token grid.
 - [`parallax.html`](parallax.html) / [`parallax.css`](parallax.css) / [`parallax.js`](parallax.js) — Multi-plane CSS scroll-driven parallax showcase (`view-timeline` / `scroll()` with `IntersectionObserver` fallback, 5-layer horizon, 3-speed velocity columns, opposing horizontal drift ribbons, and shared palette & moving-gradient persistence).
+- [`soundtrack.html`](soundtrack.html) / [`soundtrack.css`](soundtrack.css) / [`soundtrack.js`](soundtrack.js) / [`soundtrack-audio.js`](soundtrack-audio.js) — Live Web Audio recreation of [`kubai087/demo-soundtrack`](https://github.com/kubai087/demo-soundtrack) (MIT) with 7 procedural moods, 10 synthesised UI interaction sounds, palette-matched 8 × 8 Bayer dither FFT visualiser, Auto Demo & Interactive task modes, `cues.json` export, and 48 kHz stereo `.wav` rendering.
 
 ```bash
 npm run preview                        # Serve locally at http://localhost:4173
