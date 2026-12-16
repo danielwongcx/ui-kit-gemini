@@ -89,6 +89,63 @@
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+:root[data-palette="liquid-studio"] {
+  color-scheme: light;
+  --surface: #f4f5f7;
+  --surface-lowest: #e7e8ec;
+  --surface-low: #ececee;
+  --surface-container: #f0f1f4;
+  --surface-high: #e3e5ea;
+  --surface-highest: #d8dbe2;
+  --surface-bright: #ffffff;
+  --on-surface: #1d1d1f;
+  --on-surface-variant: #55555e;
+  --primary: #0b0b0c;
+  --on-primary: #ffffff;
+  --primary-fixed-dim: #2b2b30;
+  --secondary: #1b6fe5;
+  --secondary-container: #dbeafe;
+  --tertiary-container: #e0e7ff;
+  --error: #b4234a;
+  --canvas-blue: #3291ff;
+  --canvas-purple: #60a5fa;
+  --canvas-pink: #cbd5e1;
+  --canvas-grad-1: rgba(50, 145, 255, 0.22);
+  --canvas-grad-2: rgba(96, 165, 250, 0.18);
+  --canvas-grad-3: rgba(203, 213, 225, 0.62);
+  --orb-1: rgba(50, 145, 255, 0.24);
+  --orb-2: rgba(96, 165, 250, 0.22);
+  --orb-3: rgba(255, 255, 255, 0.92);
+  --silk-color: rgba(255, 255, 255, 0.72);
+  --silk-highlight: rgba(244, 245, 247, 0.96);
+  --silk-opacity: 0.76;
+  --header-stuck-bg: rgba(244, 245, 247, 0.88);
+  --modal-bg: rgba(251, 251, 252, 0.96);
+  --glass-std-bg: rgba(255, 255, 255, 0.74);
+  --glass-elev-bg: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(11, 11, 12, 0.1);
+  --glass-border-strong: rgba(11, 11, 12, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.94);
+  --glass-shadow: 0 12px 32px rgba(10, 20, 40, 0.08);
+  --control-bg: rgba(255, 255, 255, 0.74);
+  --control-hover: rgba(255, 255, 255, 0.96);
+  --hover-bg: rgba(50, 145, 255, 0.1);
+  --active-bg: rgba(50, 145, 255, 0.16);
+  --hairline: rgba(11, 11, 12, 0.12);
+  --hairline-subtle: rgba(11, 11, 12, 0.075);
+  --code-bar-bg: rgba(11, 11, 12, 0.055);
+  --input-placeholder: rgba(29, 29, 31, 0.56);
+  --text-shadow-display: 0 2px 12px rgba(255, 255, 255, 0.45);
+  --text-shadow-meta: none;
+  --orbital-stroke: rgba(50, 145, 255, 0.24);
+  --star-fill: rgba(27, 111, 229, 0.45);
+  --ridge-stroke: rgba(255, 255, 255, 0.88);
+  --prism-fill: rgba(255, 255, 255, 0.36);
+  --mountain-far: #cbd5e1;
+  --mountain-mid: #60a5fa;
+  --mountain-near: #1b6fe5;
+}
+
 :root[data-palette="mint-breeze"] {
   color-scheme: light;
   --surface: #e8fff1;
@@ -788,6 +845,10 @@ select.palette-select option {
   background: linear-gradient(135deg, #1e3a8a 0%, #7e22ce 55%, #db2777 100%);
 }
 
+.dot-liquid-studio {
+  background: linear-gradient(135deg, #ffffff 0%, #93c5fd 52%, #1b6fe5 100%);
+}
+
 .dot-mint-breeze {
   background: linear-gradient(135deg, #e8fff1 0%, #3ed3a4 55%, #0e8f6e 100%);
 }
@@ -1262,7 +1323,63 @@ h3 {
   align-items: stretch;
 }
 
+.lab-specimen-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+}
+
+.lab-specimen-stage[data-surface-mode="liquid"] {
+  background-color: var(--surface-low);
+  overflow: hidden;
+}
+
+.lab-specimen-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out-expo);
+}
+
+.lab-specimen-stage[data-surface-mode="liquid"] .lab-specimen-backdrop {
+  opacity: 1;
+}
+
+.lab-backdrop-orb {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.lab-backdrop-orb-1 {
+  inline-size: 150px;
+  block-size: 150px;
+  inset-block-start: -32px;
+  inset-inline-start: 8%;
+  background-color: #3291ff;
+}
+
+.lab-backdrop-orb-2 {
+  inline-size: 165px;
+  block-size: 165px;
+  inset-block-end: -42px;
+  inset-inline-start: 42%;
+  background-color: #30d158;
+}
+
+.lab-backdrop-orb-3 {
+  inline-size: 130px;
+  block-size: 130px;
+  inset-block-start: 22%;
+  inset-inline-end: -18px;
+  background-color: #ff375f;
+}
+
 .lab-specimen {
+  position: relative;
+  z-index: 1;
+  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1274,6 +1391,43 @@ h3 {
   -webkit-backdrop-filter: blur(var(--lab-blur));
   border-color: var(--glass-border-strong);
   transition: background-color 180ms var(--ease-out-expo), backdrop-filter 180ms var(--ease-out-expo);
+}
+
+.lab-specimen[data-glass-tone="light"] h3,
+.lab-specimen[data-glass-tone="light"] .lab-specimen-copy,
+.lab-specimen[data-glass-tone="light"] .css-snippet {
+  color: #1d1d1f;
+}
+
+.lab-specimen[data-glass-tone="light"] .lab-level-spec {
+  color: #1b6fe5;
+}
+
+.lab-specimen[data-glass-tone="dark"] h3,
+.lab-specimen[data-glass-tone="dark"] .lab-specimen-copy,
+.lab-specimen[data-glass-tone="dark"] .css-snippet {
+  color: #ffffff;
+}
+
+.lab-specimen[data-glass-tone="dark"] .lab-level-spec {
+  color: #93c5fd;
+}
+
+.segmented-row.segmented-row-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lab-studio-link {
+  align-self: flex-start;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lab-studio-link:hover {
+  color: var(--primary);
 }
 
 .lab-specimen-head {
@@ -2061,17 +2215,18 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
 
   .nav-list {
     justify-content: flex-start;
-    gap: 1px;
+    gap: 3px;
   }
 
   .site-header:not(:has(.unit-toggle)) .nav-list {
     justify-content: space-between;
+    gap: 2px;
   }
 
   .nav-list a {
     min-block-size: 32px;
     padding-inline: 2px;
-    font-size: 0.75rem;
+    font-size: 0.71875rem;
   }
 
   .unit-toggle {
@@ -2083,6 +2238,11 @@ dialog.glass-modal[open]:where(:not([data-closing]))::backdrop {
     min-inline-size: 22px;
     padding: 2px 5px;
     font-size: 0.75rem;
+  }
+
+  .segmented-row.segmented-row-3 label {
+    padding: 6px 8px;
+    font-size: 0.8125rem;
   }
 
   .page-main {

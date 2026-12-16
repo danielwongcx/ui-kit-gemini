@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261216a">
-  <script type="module" src="./app.js?v=20261216a"></script>
+  <link rel="stylesheet" href="./styles.css?v=20261216c">
+  <script type="module" src="./app.js?v=20261216c"></script>
 </head>
 <body data-mood="dusk">
   <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
@@ -31,10 +31,11 @@
       <nav aria-label="Primary">
         <ul class="nav-list">
           <li><a href="./index.html" aria-current="page">UI Kit</a></li>
-          <li><a href="#components">Components</a></li>
-          <li><a href="#tokens">Tokens</a></li>
+          <li><a href="./liquid-glass.html">Liquid Glass</a></li>
           <li><a href="./parallax.html">Parallax</a></li>
           <li><a href="./soundtrack.html">Soundtrack</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#tokens">Tokens</a></li>
         </ul>
       </nav>
 
@@ -48,6 +49,10 @@
             <option value="atmospheric" selected>
               <span class="palette-dot dot-atmospheric" aria-hidden="true"></span>
               <span class="palette-option-name">Atmospheric</span>
+            </option>
+            <option value="liquid-studio">
+              <span class="palette-dot dot-liquid-studio" aria-hidden="true"></span>
+              <span class="palette-option-name">Liquid Studio</span>
             </option>
             <option value="mint-breeze">
               <span class="palette-dot dot-mint-breeze" aria-hidden="true"></span>
@@ -196,39 +201,49 @@
       </div>
 
       <div class="lab-grid">
-        <article class="glass-card lab-specimen" id="surface-specimen">
-          <div class="lab-specimen-head">
-            <h3 id="lab-level-title">Level 2 standard</h3>
-            <span class="lab-level-spec" id="lab-level-spec">20px blur · 10% white</span>
+        <div class="lab-specimen-stage" id="surface-specimen-stage" data-surface-mode="atmospheric">
+          <div class="lab-specimen-backdrop" aria-hidden="true">
+            <span class="lab-backdrop-orb lab-backdrop-orb-1"></span>
+            <span class="lab-backdrop-orb lab-backdrop-orb-2"></span>
+            <span class="lab-backdrop-orb lab-backdrop-orb-3"></span>
           </div>
-          <p class="lab-specimen-copy">Refraction border and top-left specular edge highlight stay crisp over shifting ambient gradients.</p>
-          <div class="code-copy-bar">
-            <code class="css-snippet" id="glass-css-code">backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.10);</code>
-            <span class="copy">
-              <button type="button" class="copy-button" command="--copy" commandfor="glass-css-code" aria-label="Copy glass CSS">
-                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
-                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
-                </svg>
-                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5"/>
-                </svg>
-              </button>
-              <span class="copy-tip" role="status"></span>
-            </span>
-          </div>
-        </article>
+
+          <article class="glass-card lab-specimen" id="surface-specimen">
+            <div class="lab-specimen-head">
+              <h3 id="lab-level-title">Level 2 standard</h3>
+              <span class="lab-level-spec" id="lab-level-spec">20px blur · 10% white</span>
+            </div>
+            <p class="lab-specimen-copy" id="lab-specimen-copy">Refraction border and top-left specular edge highlight stay crisp over shifting ambient gradients.</p>
+            <div class="code-copy-bar">
+              <code class="css-snippet" id="glass-css-code">backdrop-filter: blur(20px); background: rgba(255, 255, 255, 0.10);</code>
+              <span class="copy">
+                <button type="button" class="copy-button" command="--copy" commandfor="glass-css-code" aria-label="Copy glass CSS">
+                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                  </svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5"/>
+                  </svg>
+                </button>
+                <span class="copy-tip" role="status"></span>
+              </span>
+            </div>
+          </article>
+        </div>
 
         <div class="glass-card glass-standard lab-controls">
           <h3>Glass surface lab</h3>
 
           <fieldset class="preset-toggle">
             <legend class="control-label">Elevation preset</legend>
-            <div class="segmented-row">
+            <div class="segmented-row segmented-row-3">
               <input type="radio" id="preset-standard" name="glass-preset" value="standard" checked>
               <label for="preset-standard">Level 2 standard</label>
               <input type="radio" id="preset-elevated" name="glass-preset" value="elevated">
               <label for="preset-elevated">Level 3 elevated</label>
+              <input type="radio" id="preset-liquid" name="glass-preset" value="liquid">
+              <label for="preset-liquid">Liquid Glass</label>
             </div>
           </fieldset>
 
@@ -237,7 +252,7 @@
               <label for="blur-range" class="control-label">Blur radius</label>
               <output for="blur-range" id="blur-output" class="range-output">20px</output>
             </div>
-            <input id="blur-range" class="glass-range" type="range" min="8" max="48" step="2" value="20">
+            <input id="blur-range" class="glass-range" type="range" min="0" max="48" step="2" value="20">
           </div>
 
           <div class="range-group">
@@ -247,6 +262,8 @@
             </div>
             <input id="alpha-range" class="glass-range" type="range" min="6" max="30" step="2" value="10">
           </div>
+
+          <a href="./liquid-glass.html" class="lab-studio-link">Open full Liquid Glass studio →</a>
         </div>
       </div>
 

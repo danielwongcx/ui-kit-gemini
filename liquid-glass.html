@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="atmospheric" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid Glass Studio | Atmospheric Glass</title>
+  <meta name="description" content="Real-time WebGL2 optical refraction, chromatic dispersion, gel spring physics, tactile controls, and GPU distortion waves ported from bilalgursen/liquid-glass.">
+  <link id="page-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231E3A8A'/%3E%3Cstop offset='50%25' stop-color='%237E22CE'/%3E%3Cstop offset='100%25' stop-color='%23DB2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='7' fill='rgba(255,255,255,0.28)' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261216c">
+  <link rel="stylesheet" href="./liquid-glass.css?v=20261216c">
+  <script type="module" src="./liquid-glass.js?v=20261216c"></script>
+</head>
+<body data-mood="dusk">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-blue"></div>
+    <div class="ambient-orb ambient-orb-purple"></div>
+    <div class="ambient-orb ambient-orb-pink"></div>
+    <div class="ambient-silk-wave"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <div class="header-sentinel" aria-hidden="true"></div>
+  <div class="site-header-shell">
+    <header class="site-header">
+      <a href="./index.html" class="brand">Atmospheric Glass</a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="./index.html">UI Kit</a></li>
+          <li><a href="./liquid-glass.html" aria-current="page">Liquid Glass</a></li>
+          <li><a href="./parallax.html">Parallax</a></li>
+          <li><a href="./soundtrack.html">Soundtrack</a></li>
+          <li><a href="#controls">Controls</a></li>
+          <li><a href="#tuner">Tuner</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="palette-control">
+          <label for="palette-select" class="visually-hidden">Color palette</label>
+          <select id="palette-select" name="palette" class="palette-select">
+            <button type="button">
+              <selectedcontent></selectedcontent>
+            </button>
+            <option value="atmospheric" selected>
+              <span class="palette-dot dot-atmospheric" aria-hidden="true"></span>
+              <span class="palette-option-name">Atmospheric</span>
+            </option>
+            <option value="liquid-studio">
+              <span class="palette-dot dot-liquid-studio" aria-hidden="true"></span>
+              <span class="palette-option-name">Liquid Studio</span>
+            </option>
+            <option value="mint-breeze">
+              <span class="palette-dot dot-mint-breeze" aria-hidden="true"></span>
+              <span class="palette-option-name">Mint Breeze</span>
+            </option>
+            <option value="ocean-depths">
+              <span class="palette-dot dot-ocean-depths" aria-hidden="true"></span>
+              <span class="palette-option-name">Ocean Depths</span>
+            </option>
+            <option value="emerald">
+              <span class="palette-dot dot-emerald" aria-hidden="true"></span>
+              <span class="palette-option-name">Emerald</span>
+            </option>
+            <option value="amber">
+              <span class="palette-dot dot-amber" aria-hidden="true"></span>
+              <span class="palette-option-name">Solar Amber</span>
+            </option>
+            <option value="glacier">
+              <span class="palette-dot dot-glacier" aria-hidden="true"></span>
+              <span class="palette-option-name">Glacier</span>
+            </option>
+            <option value="crimson">
+              <span class="palette-dot dot-crimson" aria-hidden="true"></span>
+              <span class="palette-option-name">Crimson Dusk</span>
+            </option>
+          </select>
+        </div>
+
+        <label class="motion-switch" for="moving-gradient-toggle" title="Toggle moving gradient">
+          <svg class="motion-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0"/>
+            <path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2 5 0" opacity="0.55"/>
+          </svg>
+          <span class="motion-switch-text">Flow</span>
+          <span class="visually-hidden"> moving gradient</span>
+          <input id="moving-gradient-toggle" class="motion-switch-input" type="checkbox" switch>
+        </label>
+      </div>
+    </header>
+  </div>
+
+  <main id="lg-studio-root" class="lg-main" data-stage-mode="palette">
+    <section id="hero" class="lg-section" aria-labelledby="main-content">
+      <div class="lg-hero-header">
+        <div class="lg-hero-copy">
+          <div class="lg-eyebrow-row">
+            <span class="lg-engine-pill" id="lg-engine-status" role="status">Initializing WebGL2…</span>
+            <a class="lg-source-link" href="https://github.com/bilalgursen/liquid-glass" target="_blank" rel="noopener noreferrer">bilalgursen/liquid-glass (MIT)</a>
+          </div>
+          <h1 id="main-content" tabindex="-1">Liquid Glass</h1>
+          <p class="section-lead">Real-time WebGL2 refractive glass with edge bevels, chromatic dispersion, gel spring physics, tactile controls, and GPU distortion waves—adapted into zero-build ES modules.</p>
+        </div>
+
+        <div class="lg-studio-toolbar">
+          <fieldset class="lg-segmented" aria-label="Stage backdrop">
+            <legend class="visually-hidden">Stage backdrop</legend>
+            <input type="radio" id="stage-palette" name="stage-mode" value="palette" checked>
+            <label for="stage-palette">Palette</label>
+            <input type="radio" id="stage-light" name="stage-mode" value="light">
+            <label for="stage-light">Light Studio</label>
+            <input type="radio" id="stage-dark" name="stage-mode" value="dark">
+            <label for="stage-dark">Dark Studio</label>
+          </fieldset>
+
+          <fieldset class="lg-segmented" aria-label="Animation tempo">
+            <legend class="visually-hidden">Animation tempo</legend>
+            <input type="radio" id="tempo-default" name="glass-tempo" value="default" checked>
+            <label for="tempo-default">Default tempo</label>
+            <input type="radio" id="tempo-quick" name="glass-tempo" value="quick">
+            <label for="tempo-quick">Quick tempo</label>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="lg-stage lg-hero-stage" id="hero-stage">
+        <div class="lg-stage-art" aria-hidden="true">
+          <span class="lg-shape lg-circle lg-hero-orb-1"></span>
+          <span class="lg-shape lg-circle lg-hero-orb-2"></span>
+          <span class="lg-shape lg-pill lg-hero-bar"></span>
+          <span class="lg-stage-wordmark">OPTICS</span>
+        </div>
+
+        <div class="lg-hero-center">
+          <p class="lg-hero-kicker">Drag the frosted thumb across the track to trigger a GPU distortion wave across the page</p>
+          <div class="lg-slide-shell">
+            <div id="hero-slide-confirm" class="lg-slide lg-slide-lg" data-label="Slide to turn the page"></div>
+          </div>
+          <p class="lg-stage-note" id="hero-sweep-status" role="status" aria-live="polite">Ready · Try dragging or pressing End</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="buttons" class="lg-section" aria-labelledby="buttons-heading">
+      <div class="section-intro">
+        <h2 id="buttons-heading">Press, Merge &amp; Share</h2>
+        <p class="section-lead">Clear glass bends whatever sits behind it; tinted glass blends with its surface. Hold and drag any button to feel the rubber-band gel pull.</p>
+      </div>
+
+      <div class="lg-grid-2">
+        <article class="glass-card glass-standard lg-panel">
+          <div class="lg-panel-head">
+            <h3>Clear &amp; Tinted Buttons</h3>
+            <span class="lg-panel-tag">Press · Pull</span>
+          </div>
+
+          <div class="lg-stage lg-buttons-stage" id="buttons-stage">
+            <div class="lg-stage-art" aria-hidden="true">
+              <span class="lg-shape lg-circle lg-btn-orb-1"></span>
+              <span class="lg-shape lg-circle lg-btn-orb-2"></span>
+              <span class="lg-shape lg-circle lg-btn-orb-3"></span>
+              <span class="lg-stage-bg-text">REFRACT</span>
+            </div>
+
+            <div class="lg-button-cluster">
+              <button type="button" class="lg-btn lg-btn-clear lg-btn-pill" id="btn-clear-pill" data-glass-btn="clear">
+                <span>Clear Glass</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </button>
+
+              <button type="button" class="lg-btn lg-btn-clear lg-btn-rect" id="btn-clear-rect" data-glass-btn="clear">
+                <span>Rounded 14px</span>
+              </button>
+
+              <button type="button" class="lg-btn lg-btn-tinted lg-btn-blue lg-btn-pill" id="btn-tinted-blue" data-glass-btn="tinted">
+                <span>Tinted Blue</span>
+              </button>
+
+              <button type="button" class="lg-btn lg-btn-tinted lg-btn-coral lg-btn-pill" id="btn-tinted-coral" data-glass-btn="tinted">
+                <span>Tinted Coral</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="lg-panel-foot" id="button-press-status" role="status" aria-live="polite">Hover for liquid wobble · Click for press light · Hold &amp; drag to pull</p>
+        </article>
+
+        <article class="glass-card glass-standard lg-panel">
+          <div class="lg-panel-head">
+            <h3>Action Button &amp; Shared Group</h3>
+            <span class="lg-panel-tag">Merge · Share</span>
+          </div>
+
+          <div class="lg-stage lg-action-stage" id="action-stage">
+            <div class="lg-stage-art" aria-hidden="true">
+              <span class="lg-shape lg-circle lg-act-orb-1"></span>
+              <span class="lg-shape lg-circle lg-act-orb-2"></span>
+              <span class="lg-shape lg-stripe lg-act-stripe"></span>
+            </div>
+
+            <div class="lg-action-stack">
+              <div class="lg-action-row">
+                <button type="button" id="deploy-action-btn" class="lg-action-btn lg-btn-blue">Deploy to production</button>
+                <button type="button" id="deploy-reset-btn" class="lg-text-reset">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span>Start over</span>
+                </button>
+              </div>
+
+              <div class="lg-group-stack">
+                <div class="lg-btn-group lg-btn-group-clear" id="group-clear" role="toolbar" aria-label="Clear glass actions">
+                  <button type="button" class="lg-group-item" data-action="Archive">Archive</button>
+                  <button type="button" class="lg-group-item" data-action="Share">Share</button>
+                  <span class="lg-group-sep" aria-hidden="true"></span>
+                  <button type="button" class="lg-group-item lg-group-icon" data-action="Bookmark" aria-label="Bookmark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                  </button>
+                </div>
+
+                <div class="lg-btn-group lg-btn-group-tinted" id="group-tinted" role="toolbar" aria-label="Tinted formatting tools">
+                  <button type="button" class="lg-group-item" data-action="Inspect">Inspect</button>
+                  <button type="button" class="lg-group-item" data-action="Export">Export</button>
+                  <button type="button" class="lg-group-item" data-action="Pin">Pin</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="lg-panel-foot" id="group-status" role="status" aria-live="polite">Arrow droplet melts in on click and fires a centered radial wave</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="navigation" class="lg-section" aria-labelledby="nav-heading">
+      <div class="section-intro">
+        <h2 id="nav-heading">Travel &amp; Flow</h2>
+        <p class="section-lead">Segmented tabs carry a travelling magnifying lens across options; floating badges refract flowing text over live card imagery.</p>
+      </div>
+
+      <div class="lg-grid-2">
+        <article class="glass-card glass-standard lg-panel">
+          <div class="lg-panel-head">
+            <h3>GlassTabs</h3>
+            <span class="lg-panel-tag">Travel</span>
+          </div>
+
+          <div class="lg-stage lg-tabs-stage" id="tabs-stage">
+            <div class="lg-tabs-readout">
+              <p class="lg-tabs-figure">
+                <span id="tabs-distance-value">52.1</span>
+                <span class="lg-tabs-unit">km</span>
+              </p>
+              <p class="lg-tabs-caption" id="tabs-distance-caption">Distance this week</p>
+            </div>
+
+            <div class="lg-tabs" id="lg-tabs" role="radiogroup" aria-label="Distance range">
+              <button type="button" class="lg-tab-item" role="radio" aria-checked="false" data-value="day">Day</button>
+              <button type="button" class="lg-tab-item" role="radio" aria-checked="true" data-value="week">Week</button>
+              <button type="button" class="lg-tab-item" role="radio" aria-checked="false" data-value="month">Month</button>
+              <button type="button" class="lg-tab-item" role="radio" aria-checked="false" data-value="year">Year</button>
+            </div>
+          </div>
+
+          <p class="lg-panel-foot">Click, drag, or hold another segment to lift the clear refractive lens</p>
+        </article>
+
+        <article class="glass-card glass-standard lg-panel">
+          <div class="lg-panel-head">
+            <h3>GlassBadge</h3>
+            <span class="lg-panel-tag">Flow</span>
+          </div>
+
+          <div class="lg-stage lg-badges-stage" id="badges-stage">
+            <div class="lg-badge-cards">
+              <div class="lg-badge-card">
+                <div class="lg-badge-swatch lg-swatch-blue" aria-hidden="true"></div>
+                <span class="lg-badge-title">WebGL2 Optics</span>
+                <span class="lg-badge-sub">Edge dispersion</span>
+                <span class="lg-badge lg-badge-blue" data-glass-badge="New">New</span>
+              </div>
+
+              <div class="lg-badge-card">
+                <div class="lg-badge-swatch lg-swatch-emerald" aria-hidden="true"></div>
+                <span class="lg-badge-title">Spring Gel</span>
+                <span class="lg-badge-sub">Rubber-band pull</span>
+                <span class="lg-badge lg-badge-emerald" data-glass-badge="Live">Live</span>
+              </div>
+
+              <div class="lg-badge-card">
+                <div class="lg-badge-swatch lg-swatch-rose" aria-hidden="true"></div>
+                <span class="lg-badge-title">Distortion Wave</span>
+                <span class="lg-badge-sub">GPU page turn</span>
+                <span class="lg-badge lg-badge-rose" data-glass-badge="Beta">Beta</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="lg-panel-foot">Hover any badge card to accelerate text flowing through its curved glass rim</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="controls" class="lg-section" aria-labelledby="controls-heading">
+      <div class="section-intro">
+        <h2 id="controls-heading">Tactile WebGL2 Controls</h2>
+        <p class="section-lead">Shared-context WebGL2 controls from <code>controls/glass/runtime</code>: frosted pills that swell into clear refractive lenses when pressed or dragged.</p>
+      </div>
+
+      <div class="lg-stage lg-controls-stage" id="controls-stage">
+        <div class="lg-controls-grid">
+          <div class="lg-sliders-col">
+            <div class="lg-control-block">
+              <div class="lg-control-header">
+                <span class="lg-control-title" id="lbl-volume">Volume</span>
+                <output class="lg-control-output" id="out-volume" for="ctrl-volume">68%</output>
+              </div>
+              <div id="ctrl-volume" aria-labelledby="lbl-volume"></div>
+            </div>
+
+            <div class="lg-control-block">
+              <div class="lg-control-header">
+                <span class="lg-control-title" id="lbl-exposure">Exposure</span>
+                <output class="lg-control-output" id="out-exposure" for="ctrl-exposure">+18</output>
+              </div>
+              <div id="ctrl-exposure" aria-labelledby="lbl-exposure"></div>
+            </div>
+
+            <div class="lg-control-block">
+              <div class="lg-control-header">
+                <span class="lg-control-title" id="lbl-vibrance">Vibrance</span>
+                <output class="lg-control-output" id="out-vibrance" for="ctrl-vibrance">82%</output>
+              </div>
+              <div id="ctrl-vibrance" aria-labelledby="lbl-vibrance"></div>
+            </div>
+          </div>
+
+          <div class="lg-toggles-col">
+            <div class="lg-toggle-group">
+              <h3 class="lg-subhead">Switches (tap or flick)</h3>
+              <div class="lg-switch-list">
+                <div class="lg-switch-row">
+                  <button type="button" id="sw-spatial" class="lg-ctrl-switch" aria-labelledby="sw-spatial-lbl"></button>
+                  <label id="sw-spatial-lbl" for="sw-spatial" class="lg-ctrl-label">
+                    <span class="lg-ctrl-name">Spatial audio</span>
+                    <span class="lg-ctrl-desc">Head-tracked stereo depth</span>
+                  </label>
+                </div>
+
+                <div class="lg-switch-row">
+                  <button type="button" id="sw-haptic" class="lg-ctrl-switch" aria-labelledby="sw-haptic-lbl"></button>
+                  <label id="sw-haptic-lbl" for="sw-haptic" class="lg-ctrl-label">
+                    <span class="lg-ctrl-name">Gel pull physics</span>
+                    <span class="lg-ctrl-desc">Elastic stretch along drag</span>
+                  </label>
+                </div>
+
+                <div class="lg-switch-row">
+                  <button type="button" id="sw-mirror" class="lg-ctrl-switch" aria-labelledby="sw-mirror-lbl"></button>
+                  <label id="sw-mirror-lbl" for="sw-mirror" class="lg-ctrl-label">
+                    <span class="lg-ctrl-name">Rim reflection</span>
+                    <span class="lg-ctrl-desc">Mirror adjacent canvas hues</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg-toggle-group">
+              <h3 class="lg-subhead">Checkboxes</h3>
+              <div class="lg-checkbox-list">
+                <div class="lg-checkbox-row">
+                  <button type="button" id="cb-refract" class="lg-ctrl-checkbox" aria-labelledby="cb-refract-lbl"></button>
+                  <label id="cb-refract-lbl" for="cb-refract" class="lg-ctrl-label">
+                    <span class="lg-ctrl-name">Hardware refraction</span>
+                  </label>
+                </div>
+
+                <div class="lg-checkbox-row">
+                  <button type="button" id="cb-dispersion" class="lg-ctrl-checkbox" aria-labelledby="cb-dispersion-lbl"></button>
+                  <label id="cb-dispersion-lbl" for="cb-dispersion" class="lg-ctrl-label">
+                    <span class="lg-ctrl-name">Chromatic dispersion</span>
+                  </label>
+                </div>
+
+                <div class="lg-checkbox-row">
+                  <button type="button" id="cb-circle" class="lg-ctrl-checkbox" aria-labelledby="cb-circle-lbl"></button>
+                  <label id="cb-circle-lbl" for="cb-circle" class="lg-ctrl-label">
+                    <span class="lg-ctrl-name">Circular glass cap</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tuner" class="lg-section" aria-labelledby="tuner-heading">
+      <div class="section-intro">
+        <h2 id="tuner-heading">Hold &amp; Live Optics Tuner</h2>
+        <p class="section-lead">Inspect <code>GlassCard</code> widgets over bold geometry, then tune radial, edge, and Glisse bezel optics in real time or drag the magnifying lens directly over text and color bars.</p>
+      </div>
+
+      <div class="lg-widgets-stage lg-stage" id="widgets-stage">
+        <div class="lg-stage-art" aria-hidden="true">
+          <span class="lg-shape lg-circle lg-wid-orb-1"></span>
+          <span class="lg-shape lg-circle lg-wid-orb-2"></span>
+          <span class="lg-shape lg-circle lg-wid-orb-3"></span>
+          <span class="lg-shape lg-circle lg-wid-orb-4"></span>
+        </div>
+
+        <div class="lg-widgets-grid">
+          <article class="lg-widget-card" data-widget-card="move">
+            <div class="lg-ring-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="lg-ring-svg">
+                <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,55,95,0.22)" stroke-width="7"/>
+                <circle cx="32" cy="32" r="24" fill="none" stroke="#ff375f" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="24" transform="rotate(-90 32 32)"/>
+              </svg>
+            </div>
+            <div>
+              <p class="lg-widget-big">520<span class="lg-widget-dim">/600</span></p>
+              <p class="lg-widget-kicker" style="color:#ff375f">Move · kcal</p>
+            </div>
+          </article>
+
+          <article class="lg-widget-card" data-widget-card="batteries">
+            <p class="lg-widget-title">Devices</p>
+            <div class="lg-battery-list">
+              <div class="lg-battery-item">
+                <div class="lg-battery-meta"><span>Studio Mac</span><span>96%</span></div>
+                <div class="lg-battery-bar"><span style="width:96%;background:#30d158"></span></div>
+              </div>
+              <div class="lg-battery-item">
+                <div class="lg-battery-meta"><span>AirPods</span><span>84%</span></div>
+                <div class="lg-battery-bar"><span style="width:84%;background:#3291ff"></span></div>
+              </div>
+              <div class="lg-battery-item">
+                <div class="lg-battery-meta"><span>Watch</span><span>72%</span></div>
+                <div class="lg-battery-bar"><span style="width:72%;background:#ff9f0a"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="lg-widget-card" data-widget-card="weather">
+            <div class="lg-widget-weather-top">
+              <span class="lg-widget-temp">18°</span>
+              <svg class="lg-widget-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </div>
+            <div>
+              <p class="lg-widget-title">San Francisco</p>
+              <p class="lg-widget-sub">Clear coast · UV 5</p>
+            </div>
+          </article>
+
+          <article class="lg-widget-card lg-widget-live" data-widget-card="live">
+            <p class="lg-widget-title">Live Backdrop</p>
+            <p class="lg-widget-sub"><code>live: true</code> bends moving color orbs behind this card at 60 Hz.</p>
+            <span class="lg-live-badge">LIVE</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="lg-tuner-layout">
+        <div class="lg-stage lg-tuner-stage" id="tuner-stage">
+          <div class="lg-tuner-art" aria-hidden="true">
+            <div class="lg-tuner-bars">
+              <span style="background:#ff375f"></span>
+              <span style="background:#ff9f0a"></span>
+              <span style="background:#ffd60a"></span>
+              <span style="background:#30d158"></span>
+              <span style="background:#3291ff"></span>
+              <span style="background:#bf5af2"></span>
+            </div>
+            <div class="lg-tuner-specimen-type">
+              <p class="lg-tuner-headline">Refraction &amp; Bezel</p>
+              <p class="lg-tuner-subline">Edge curvature bends typography and chroma channels cleanly without hiding background hues.</p>
+            </div>
+          </div>
+
+          <article class="lg-tuner-card" id="tuner-card">
+            <p class="lg-tuner-card-title" id="tuner-card-title">Card (Radial)</p>
+            <p class="lg-tuner-card-copy">Live WebGL2 specimen updating on every slider step.</p>
+          </article>
+
+          <div class="lg-tuner-lens" id="tuner-lens" role="application" aria-label="Draggable magnifying glass lens" tabindex="0">
+            <span class="lg-tuner-lens-hint">Drag lens</span>
+          </div>
+        </div>
+
+        <div class="glass-card glass-standard lg-tuner-controls">
+          <div class="lg-preset-pills" role="group" aria-label="Optics presets">
+            <button type="button" class="lg-preset-btn is-active" data-preset="card">Card (Radial)</button>
+            <button type="button" class="lg-preset-btn" data-preset="edge">Button (Edge)</button>
+            <button type="button" class="lg-preset-btn" data-preset="glisse">Glisse Bezel</button>
+            <button type="button" class="lg-preset-btn" data-preset="clear">Crystal Clear</button>
+          </div>
+
+          <div class="lg-tuner-sliders">
+            <div class="lg-tuner-field">
+              <label for="opt-bend-mode" class="control-label">Bend mode</label>
+              <select id="opt-bend-mode" class="lg-select">
+                <option value="radial" selected>Radial (Card rim)</option>
+                <option value="edge">Edge (Button bevel)</option>
+                <option value="bezel">Bezel (Glisse lens)</option>
+              </select>
+            </div>
+
+            <div class="lg-tuner-field">
+              <div class="range-header">
+                <label for="opt-refraction" class="control-label">Refraction</label>
+                <output for="opt-refraction" id="out-opt-refraction" class="range-output">1.00</output>
+              </div>
+              <input id="opt-refraction" class="glass-range" type="range" min="0" max="3" step="0.05" value="1">
+            </div>
+
+            <div class="lg-tuner-field">
+              <div class="range-header">
+                <label for="opt-blur" class="control-label">Frost blur</label>
+                <output for="opt-blur" id="out-opt-blur" class="range-output">3px</output>
+              </div>
+              <input id="opt-blur" class="glass-range" type="range" min="0" max="24" step="1" value="3">
+            </div>
+
+            <div class="lg-tuner-field">
+              <div class="range-header">
+                <label for="opt-tint" class="control-label">Tint opacity</label>
+                <output for="opt-tint" id="out-opt-tint" class="range-output">62%</output>
+              </div>
+              <input id="opt-tint" class="glass-range" type="range" min="0" max="0.92" step="0.02" value="0.62">
+            </div>
+
+            <div class="lg-tuner-field">
+              <div class="range-header">
+                <label for="opt-dispersion" class="control-label">Dispersion</label>
+                <output for="opt-dispersion" id="out-opt-dispersion" class="range-output">0.12</output>
+              </div>
+              <input id="opt-dispersion" class="glass-range" type="range" min="0" max="1" step="0.02" value="0.12">
+            </div>
+
+            <div class="lg-tuner-field">
+              <div class="range-header">
+                <label for="opt-saturation" class="control-label">Saturation</label>
+                <output for="opt-saturation" id="out-opt-saturation" class="range-output">1.50</output>
+              </div>
+              <input id="opt-saturation" class="glass-range" type="range" min="0.5" max="2" step="0.05" value="1.5">
+            </div>
+
+            <div class="lg-tuner-field">
+              <div class="range-header">
+                <label for="opt-rim" class="control-label">Rim light</label>
+                <output for="opt-rim" id="out-opt-rim" class="range-output">1.00</output>
+              </div>
+              <input id="opt-rim" class="glass-range" type="range" min="0" max="2" step="0.05" value="1">
+            </div>
+          </div>
+
+          <div class="code-copy-bar">
+            <code class="css-snippet" id="tuner-code">bendMode: 'radial', refraction: 1.00, blur: 3, tint: 0.62</code>
+            <span class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="tuner-code" aria-label="Copy Liquid Glass optics snippet">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </button>
+              <span class="copy-tip" role="status"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overlays" class="lg-section" aria-labelledby="overlays-heading">
+      <div class="section-intro">
+        <h2 id="overlays-heading">Rise, Unfold, Expand &amp; Arrive</h2>
+        <p class="section-lead">Native <code>&lt;dialog&gt;</code>, Popover API, smooth <code>&lt;details&gt;</code> accordion tiles, and glass toast notifications rendered with native platform APIs.</p>
+      </div>
+
+      <div class="lg-grid-2">
+        <article class="glass-card glass-standard lg-panel">
+          <div class="lg-panel-head">
+            <h3>Dialog, Popover &amp; Toasts</h3>
+            <span class="lg-panel-tag">Rise · Unfold · Arrive</span>
+          </div>
+
+          <div class="lg-overlay-actions">
+            <button type="button" class="btn-primary" commandfor="lg-alert-dialog" command="show-modal">Open HIG Alert Dialog</button>
+            <button type="button" class="btn-ghost" commandfor="lg-quick-popover" command="toggle-popover" id="popover-trigger-btn">Toggle Glass Popover</button>
+          </div>
+
+          <div id="lg-quick-popover" popover class="lg-popover">
+            <div class="lg-popover-surface" id="lg-popover-surface">
+              <p class="lg-popover-title">Quick Optics</p>
+              <p class="lg-popover-copy">Positioned via native Popover API with light-dismiss and a live WebGL2 glass body.</p>
+              <div class="lg-popover-actions">
+                <button type="button" class="lg-mini-btn" id="popover-apply-glisse">Apply Glisse Bezel</button>
+                <button type="button" class="lg-mini-btn lg-mini-solid" commandfor="lg-quick-popover" command="hide-popover">Done</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg-toast-triggers">
+            <p class="control-label">Spawn toast notification</p>
+            <div class="lg-toast-btn-row">
+              <button type="button" class="lg-toast-trigger" data-toast-kind="success">Success</button>
+              <button type="button" class="lg-toast-trigger" data-toast-kind="info">Info</button>
+              <button type="button" class="lg-toast-trigger" data-toast-kind="warning">Warning</button>
+              <button type="button" class="lg-toast-trigger" data-toast-kind="undo">With Undo</button>
+            </div>
+          </div>
+          <p class="lg-panel-foot" id="overlay-status" role="status" aria-live="polite">Invoker Commands drive dialog and popover controls declaratively</p>
+        </article>
+
+        <article class="glass-card glass-standard lg-panel">
+          <div class="lg-panel-head">
+            <h3>GlassAccordion Tiles</h3>
+            <span class="lg-panel-tag">Expand</span>
+          </div>
+
+          <div class="lg-accordion" id="lg-accordion">
+            <details class="lg-accordion-item" open>
+              <summary class="lg-accordion-summary">
+                <span>How does the WebGL2 refraction work?</span>
+                <svg class="lg-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="lg-accordion-body">
+                <p>Each glass host snapshots its underlying DOM subtree into a Canvas2D texture, uploads it with mipmaps, and runs a rounded-box SDF bevel shader with RGB chromatic dispersion.</p>
+              </div>
+            </details>
+
+            <details class="lg-accordion-item">
+              <summary class="lg-accordion-summary">
+                <span>Why does it stay accessible without WebGL2?</span>
+                <svg class="lg-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="lg-accordion-body">
+                <p>Every host keeps semantic HTML elements, keyboard focus rings, ARIA states, and CSS backdrop-filter fallbacks. The WebGL2 layer paints behind the DOM only after its first frame succeeds.</p>
+              </div>
+            </details>
+
+            <details class="lg-accordion-item">
+              <summary class="lg-accordion-summary">
+                <span>What happens under reduced motion?</span>
+                <svg class="lg-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="lg-accordion-body">
+                <p>Spring animations snap cleanly to targets, badge text centers statically, slide shimmer pauses, and page sweeps fall back to instant view updates.</p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="lg-toaster" class="lg-toaster" role="region" aria-live="polite" aria-label="Notifications"></div>
+
+  <dialog id="lg-alert-dialog" class="lg-dialog" closedby="any" aria-labelledby="lg-dialog-title">
+    <div class="lg-dialog-surface" id="lg-dialog-surface">
+      <div class="lg-dialog-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      </div>
+      <h2 id="lg-dialog-title" class="lg-dialog-title">Reset Optics Preset?</h2>
+      <p class="lg-dialog-desc">This returns all Live Optics Tuner sliders to the default Card (Radial) settings.</p>
+      <div class="lg-dialog-actions">
+        <button type="button" class="lg-dialog-btn" commandfor="lg-alert-dialog" command="close">Cancel</button>
+        <button type="button" class="lg-dialog-btn lg-dialog-btn-solid" id="lg-dialog-confirm-btn">Reset Optics</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Liquid Glass Studio · UI Kit Gemini</p>
+    <p>Adapted from <a href="https://github.com/bilalgursen/liquid-glass" target="_blank" rel="noopener noreferrer">bilalgursen/liquid-glass</a> (MIT) in pure HTML, CSS, and WebGL2 ES modules</p>
+  </footer>
+</body>
+</html>

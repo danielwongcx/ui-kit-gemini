@@ -15,6 +15,7 @@ const MOVING_GRADIENT_STORAGE_KEY = 'ui-kit-gemini-moving-gradient';
 
 const PALETTE_STOPS = {
   atmospheric: ['#1E3A8A', '#7E22CE', '#DB2777'],
+  'liquid-studio': ['#ECECEE', '#3291FF', '#1D1D1F'],
   'mint-breeze': ['#B8F2D6', '#3ED3A4', '#0E8F6E'],
   'ocean-depths': ['#062A4A', '#0D7F7B', '#36D9C6'],
   emerald: ['#0F766E', '#059669', '#0284C7'],
@@ -25,6 +26,7 @@ const PALETTE_STOPS = {
 
 const PALETTE_RAMPS = {
   atmospheric: ['#17204a', '#1f3c94', '#0b72d6', '#2ea6ff', '#a8dcff'],
+  'liquid-studio': ['#1d1d1f', '#0f4aa8', '#3291ff', '#8ec5ff', '#f4f5f7'],
   'mint-breeze': ['#0a2d24', '#0e5a46', '#149a76', '#3ed3a4', '#b8f2d6'],
   'ocean-depths': ['#07233d', '#0b4b69', '#0d7f7b', '#36d9c6', '#c2faf2'],
   emerald: ['#092824', '#0f5c52', '#059669', '#22d3ee', '#b8f7ef'],
@@ -32,6 +34,8 @@ const PALETTE_RAMPS = {
   glacier: ['#0d1e42', '#173c8a', '#0284c7', '#38bdf8', '#bae6fd'],
   crimson: ['#360b24', '#6d1344', '#9f1239', '#ec4899', '#fbcfe8'],
 };
+
+const LIGHT_PALETTES = new Set(['mint-breeze', 'liquid-studio']);
 
 const PRIORITIES = ['None', 'Low', 'Medium', 'High', 'Urgent'];
 
@@ -123,6 +127,7 @@ function applyPalette(paletteId, { persist = true } = {}) {
     document.documentElement.dataset.paletteSwitching = 'true';
   }
   document.documentElement.dataset.palette = validId;
+  document.documentElement.dataset.theme = LIGHT_PALETTES.has(validId) ? 'light' : 'dark';
   activeRamp = PALETTE_RAMPS[validId] || PALETTE_RAMPS.atmospheric;
 
   const select = document.getElementById('palette-select');

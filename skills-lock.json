@@ -88,6 +88,14 @@
       "source": "ChromeDevTools/chrome-devtools-mcp",
       "sourceType": "github"
     },
+    "liquid-glass": {
+      "commit": "eb79ea775ff7f099145a2731c4468dc756337fbf",
+      "computedHash": "5746f4a8ccf62c8c16718ae65c069412cec20ee1dca753e60bc958958b2cdbf9",
+      "installMode": "copy",
+      "skillPath": "skills/liquid-glass/SKILL.md",
+      "source": "bilalgursen/liquid-glass",
+      "sourceType": "github"
+    },
     "memory-leak-debugging": {
       "commit": "8581652e14b9a69bf55d46e06c637c53846d6d64",
       "computedHash": "9de492427bd28a4fe20ef559a3758073ab92726e82d5226541497a1f95f3e707",

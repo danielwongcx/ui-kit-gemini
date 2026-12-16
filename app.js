@@ -1,3 +1,5 @@
+import { CARD_OPTICS, mountGlassLayer } from './liquid-glass/kit.js?v=20261216c';
+
 const WEATHER_ICONS = {
   'partly-cloudy': `
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -163,6 +165,25 @@ const PALETTES = {
       { id: 'canvas-accent', name: 'canvas-accent', hex: '#DB2777' },
     ],
   },
+  'liquid-studio': {
+    id: 'liquid-studio',
+    name: 'Liquid Studio',
+    faviconStops: ['#ECECEE', '#3291FF', '#1D1D1F'],
+    swatches: [
+      { id: 'surface', name: 'surface', hex: '#F4F5F7' },
+      { id: 'surface-container', name: 'surface-container', hex: '#F0F1F4' },
+      { id: 'surface-bright', name: 'surface-bright', hex: '#FFFFFF' },
+      { id: 'on-surface', name: 'on-surface', hex: '#1D1D1F' },
+      { id: 'on-surface-variant', name: 'on-surface-variant', hex: '#55555E' },
+      { id: 'primary', name: 'primary', hex: '#0B0B0C' },
+      { id: 'secondary', name: 'secondary', hex: '#1B6FE5' },
+      { id: 'secondary-container', name: 'secondary-container', hex: '#DBEAFE' },
+      { id: 'tertiary-container', name: 'tertiary-container', hex: '#E0E7FF' },
+      { id: 'error', name: 'error', hex: '#B4234A' },
+      { id: 'canvas-primary', name: 'canvas-primary', hex: '#3291FF' },
+      { id: 'canvas-accent', name: 'canvas-accent', hex: '#60A5FA' },
+    ],
+  },
   'mint-breeze': {
     id: 'mint-breeze',
     name: 'Mint Breeze',
@@ -293,6 +314,7 @@ const state = {
   moodIndex: 0,
   blurPx: 20,
   alphaPct: 10,
+  surfaceMode: 'atmospheric',
 };
 
 function formatTemp(celsius) {
@@ -413,6 +435,49 @@ function setupTabs() {
   });
 }
 
+let liquidLabHandle = null;
+
+function liquidTintFromSlider(alphaPct) {
+  return Math.min(0.88, Math.max(0.1, Number((alphaPct / 34).toFixed(2))));
+}
+
+function syncLiquidLabLayer(enable) {
+  const stage = document.getElementById('surface-specimen-stage');
+  const specimen = document.getElementById('surface-specimen');
+  if (!stage || !specimen) return;
+
+  stage.dataset.surfaceMode = enable ? 'liquid' : 'atmospheric';
+
+  if (!enable) {
+    liquidLabHandle?.destroy();
+    liquidLabHandle = null;
+    return;
+  }
+
+  const blur = Math.round(state.blurPx * 0.5);
+  const tint = liquidTintFromSlider(state.alphaPct);
+
+  if (liquidLabHandle) {
+    liquidLabHandle.update({ blur, tint });
+    return;
+  }
+
+  liquidLabHandle = mountGlassLayer(specimen, {
+    material: 'clear',
+    backdrop: '#surface-specimen-stage',
+    tint,
+    blur,
+    swell: true,
+    pull: true,
+    optics: {
+      ...CARD_OPTICS,
+      dispersion: 0.18,
+      refraction: 1.25,
+      rim: 0.9,
+    },
+  });
+}
+
 function updateGlassLab({ syncPreset = true } = {}) {
   const rootStyle = document.documentElement.style;
   const alphaDecimal = (state.alphaPct / 100).toFixed(2);
@@ -423,14 +488,38 @@ function updateGlassLab({ syncPreset = true } = {}) {
   document.getElementById('alpha-range').value = String(state.alphaPct);
   document.getElementById('blur-output').textContent = `${state.blurPx}px`;
   document.getElementById('alpha-output').textContent = `${state.alphaPct}%`;
-  document.getElementById('lab-level-spec').textContent = `${state.blurPx}px blur · ${state.alphaPct}% white`;
-  document.getElementById('glass-css-code').textContent =
-    `backdrop-filter: blur(${state.blurPx}px); background: rgba(255, 255, 255, ${alphaDecimal});`;
 
   const stdRadio = document.getElementById('preset-standard');
   const elevRadio = document.getElementById('preset-elevated');
-  let title = 'Custom glass';
+  const liquidRadio = document.getElementById('preset-liquid');
+  const copyEl = document.getElementById('lab-specimen-copy');
 
+  if (state.surfaceMode === 'liquid') {
+    const frost = Math.round(state.blurPx * 0.5);
+    const tint = liquidTintFromSlider(state.alphaPct);
+    document.getElementById('lab-level-title').textContent = 'Liquid Glass WebGL2';
+    document.getElementById('lab-level-spec').textContent = `${frost}px frost · ${Math.round(tint * 100)}% tint`;
+    document.getElementById('glass-css-code').textContent =
+      `mountGlassLayer(el, { material: 'clear', blur: ${frost}, tint: ${tint.toFixed(2)}, bendMode: 'radial' });`;
+    if (copyEl) {
+      copyEl.textContent =
+        'WebGL2 refractive bevels bend underlying geometry and disperse RGB light at the rim with spring pull physics.';
+    }
+    if (syncPreset && liquidRadio) liquidRadio.checked = true;
+    syncLiquidLabLayer(true);
+    return;
+  }
+
+  syncLiquidLabLayer(false);
+  document.getElementById('lab-level-spec').textContent = `${state.blurPx}px blur · ${state.alphaPct}% white`;
+  document.getElementById('glass-css-code').textContent =
+    `backdrop-filter: blur(${state.blurPx}px); background: rgba(255, 255, 255, ${alphaDecimal});`;
+  if (copyEl) {
+    copyEl.textContent =
+      'Refraction border and top-left specular edge highlight stay crisp over shifting ambient gradients.';
+  }
+
+  let title = 'Custom glass';
   if (state.blurPx === 20 && state.alphaPct === 10) {
     title = 'Level 2 standard';
     if (syncPreset) stdRadio.checked = true;
@@ -440,6 +529,7 @@ function updateGlassLab({ syncPreset = true } = {}) {
   } else if (syncPreset) {
     stdRadio.checked = false;
     elevRadio.checked = false;
+    if (liquidRadio) liquidRadio.checked = false;
   }
 
   document.getElementById('lab-level-title').textContent = title;
@@ -462,10 +552,16 @@ function setupGlassLab() {
   document.querySelectorAll('input[name="glass-preset"]').forEach((radio) => {
     radio.addEventListener('change', (event) => {
       if (!event.target.checked) return;
-      if (event.target.value === 'standard') {
+      if (event.target.value === 'liquid') {
+        state.surfaceMode = 'liquid';
+        state.blurPx = 6;
+        state.alphaPct = 18;
+      } else if (event.target.value === 'standard') {
+        state.surfaceMode = 'atmospheric';
         state.blurPx = 20;
         state.alphaPct = 10;
       } else {
+        state.surfaceMode = 'atmospheric';
         state.blurPx = 40;
         state.alphaPct = 20;
       }
@@ -625,6 +721,8 @@ function applyPalette(paletteId, { persist = true } = {}) {
   const palette = PALETTES[validId];
   state.paletteId = validId;
   document.documentElement.dataset.palette = validId;
+  document.documentElement.dataset.theme =
+    validId === 'mint-breeze' || validId === 'liquid-studio' ? 'light' : 'dark';
 
   const select = document.getElementById('palette-select');
   if (select && select.value !== validId) {
@@ -633,6 +731,7 @@ function applyPalette(paletteId, { persist = true } = {}) {
 
   updateFavicon(palette.faviconStops);
   renderSwatches();
+  requestAnimationFrame(() => liquidLabHandle?.invalidate());
 
   if (persist) {
     try {

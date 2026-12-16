@@ -3,6 +3,7 @@ const MOVING_GRADIENT_STORAGE_KEY = 'ui-kit-gemini-moving-gradient';
 
 const PALETTE_STOPS = {
   atmospheric: ['#1E3A8A', '#7E22CE', '#DB2777'],
+  'liquid-studio': ['#ECECEE', '#3291FF', '#1D1D1F'],
   'mint-breeze': ['#B8F2D6', '#3ED3A4', '#0E8F6E'],
   'ocean-depths': ['#062A4A', '#0D7F7B', '#36D9C6'],
   emerald: ['#0F766E', '#059669', '#0284C7'],
@@ -10,6 +11,8 @@ const PALETTE_STOPS = {
   glacier: ['#0369A1', '#1D4ED8', '#4338CA'],
   crimson: ['#9F1239', '#7E22CE', '#3730A3'],
 };
+
+const LIGHT_PALETTES = new Set(['mint-breeze', 'liquid-studio']);
 
 const state = {
   scale: 1,
@@ -34,6 +37,7 @@ function updateFavicon(stops) {
 function applyPalette(paletteId, { persist = true } = {}) {
   const validId = Object.hasOwn(PALETTE_STOPS, paletteId) ? paletteId : 'atmospheric';
   document.documentElement.dataset.palette = validId;
+  document.documentElement.dataset.theme = LIGHT_PALETTES.has(validId) ? 'light' : 'dark';
 
   const select = document.getElementById('palette-select');
   if (select && select.value !== validId) {

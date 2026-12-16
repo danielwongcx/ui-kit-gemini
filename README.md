@@ -8,7 +8,8 @@ A project-scoped **Gemini + Antigravity** UI design kit bundling Google's design
 
 Standalone, zero-dependency showcases of the **Atmospheric Glass** design system live in the repository root:
 
-- [`index.html`](index.html) / [`styles.css`](styles.css) / [`app.js`](app.js) — Compact header with 7 live color palettes (`Atmospheric`, `Mint Breeze`, `Ocean Depths`, `Emerald`, `Solar Amber`, `Glacier`, `Crimson Dusk`), a Flow moving gradient toggle, live weather display, surface blur/alpha lab, interactive station list, native `<dialog>` modal, and copyable token grid.
+- [`index.html`](index.html) / [`styles.css`](styles.css) / [`app.js`](app.js) — Compact header with 8 live color palettes (`Atmospheric`, `Liquid Studio`, `Mint Breeze`, `Ocean Depths`, `Emerald`, `Solar Amber`, `Glacier`, `Crimson Dusk`), a Flow moving gradient toggle, live weather display, surface blur/alpha + WebGL2 Liquid Glass lab, interactive station list, native `<dialog>` modal, and copyable token grid.
+- [`liquid-glass.html`](liquid-glass.html) / [`liquid-glass.css`](liquid-glass.css) / [`liquid-glass.js`](liquid-glass.js) / [`liquid-glass/`](liquid-glass/) — Zero-build vanilla ESM port of [`bilalgursen/liquid-glass`](https://github.com/bilalgursen/liquid-glass) (MIT) featuring real-time WebGL2 edge-bevel refraction, chromatic dispersion, gel spring pull physics, tactile controls (`RangeSlider`, `Switch`, `Checkbox`), `GlassTabs`, `GlassBadge`, `GlassActionButton`, `GlassSlideToConfirm`, GPU page distortion waves (`sweepPage`), live Optics Tuner with draggable lens, HIG dialog, popover, accordion, and toasts.
 - [`parallax.html`](parallax.html) / [`parallax.css`](parallax.css) / [`parallax.js`](parallax.js) — Multi-plane CSS scroll-driven parallax showcase (`view-timeline` / `scroll()` with `IntersectionObserver` fallback, 5-layer horizon, 3-speed velocity columns, opposing horizontal drift ribbons, and shared palette & moving-gradient persistence).
 - [`soundtrack.html`](soundtrack.html) / [`soundtrack.css`](soundtrack.css) / [`soundtrack.js`](soundtrack.js) / [`soundtrack-audio.js`](soundtrack-audio.js) — Live Web Audio recreation of [`kubai087/demo-soundtrack`](https://github.com/kubai087/demo-soundtrack) (MIT) with 7 procedural moods, 10 synthesised UI interaction sounds, palette-matched 8 × 8 Bayer dither FFT visualiser, Auto Demo & Interactive task modes, `cues.json` export, and 48 kHz stereo `.wav` rendering.
 
@@ -39,7 +40,7 @@ npm run skills:update                  # Update project skills from skills-lock.
 
 ---
 
-## 2. Installed Agent Skills (29 Project-Scoped Skills)
+## 2. Installed Agent Skills (30 Project-Scoped Skills)
 
 All skills are copied into `.agents/skills/` and tracked in `skills-lock.json` (no global installs):
 
@@ -60,6 +61,9 @@ All skills are copied into `.agents/skills/` and tracked in `skills-lock.json` (
 ### `ChromeDevTools/chrome-devtools-mcp` (8 skills)
 - `a11y-debugging` — Accessibility auditing (semantic HTML, ARIA, focus, keyboard nav, tap targets, contrast).
 - `chrome-devtools`, `chrome-devtools-cli`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting`.
+
+### `bilalgursen/liquid-glass` (1 skill)
+- `liquid-glass` — Verb-driven component selection and optical guidelines for WebGL2 refractive glass buttons, tabs, badges, cards, sliders, switches, checkboxes, and GPU distortion sweeps (`SKILL.md` + `references/components.md`, `references/layout.md`).
 
 ---
 

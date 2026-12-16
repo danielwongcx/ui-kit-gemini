@@ -18,7 +18,7 @@ This repository is a project-scoped Gemini + Antigravity UI design kit. All skil
 
 ## Installed Workspace Skills (`.agents/skills/`)
 
-Antigravity automatically discovers all 29 project-scoped skills under `.agents/skills/`. Use them proactively according to the task:
+Antigravity automatically discovers all 30 project-scoped skills under `.agents/skills/`. Use them proactively according to the task:
 
 - **Gemini Design & Storytelling (`google-gemini/demolab`):**
   - `gemini-frontend-design`: Frontend UI design guidance tuned for Gemini models.
@@ -34,6 +34,8 @@ Antigravity automatically discovers all 29 project-scoped skills under `.agents/
 - **Browser Inspection & Accessibility (`ChromeDevTools/chrome-devtools-mcp`):**
   - `a11y-debugging`: Audit semantic HTML, ARIA labels, focus states, keyboard navigation, tap targets, and color contrast via Chrome DevTools MCP.
   - Additional DevTools skills: `chrome-devtools`, `chrome-devtools-cli`, `cookie-debugging`, `debug-optimize-lcp`, `inspect-in-devtools`, `memory-leak-debugging`, `troubleshooting`.
+- **Liquid Glass UI (`bilalgursen/liquid-glass`):**
+  - `liquid-glass`: Optical rules, verb-driven component selection, and WebGL2 refraction kit (`liquid-glass/`).
 
 ## Reference Guides
 
