@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>艾爾文·史密斯：獻出心臟</title>
+  <meta
+    name="description"
+    content="以 4K 多平面 2.5D 捲動視差敘事，回顧調查兵團第十三任團長艾爾文·史密斯追尋牆外真相、最終獻出心臟的一生。"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="stage-loader" aria-live="polite">
+    <div class="loader-inner">
+      <p class="loader-title">艾爾文·史密斯</p>
+      <div class="loader-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <header id="corner-header" inert aria-label="頁面主導覽">
+    <button
+      type="button"
+      id="brand-home-btn"
+      class="brand-mark"
+      data-qa-label="brand: 艾爾文·史密斯"
+    >
+      艾爾文·史密斯
+    </button>
+    <div class="corner-actions">
+      <button
+        type="button"
+        class="action-btn action-btn-secondary"
+        command="show-modal"
+        commandfor="dialog-chronicle"
+        data-open-dialog="dialog-chronicle"
+        data-qa-label="button: 生平檔案"
+      >
+        生平檔案
+      </button>
+      <button
+        type="button"
+        class="action-btn action-btn-primary"
+        command="show-modal"
+        commandfor="dialog-oath"
+        data-open-dialog="dialog-oath"
+        data-qa-label="button: 獻出心臟"
+      >
+        獻出心臟
+      </button>
+    </div>
+  </header>
+
+  <main id="parallax-stage" aria-label="艾爾文·史密斯生平多平面視差敘事">
+    <div class="frame-169" id="shared-frame">
+      <!-- Scene 1: Opening Cover — Wall Maria & Monumental Z-Sandwiched Title -->
+      <section class="scene" id="scene-1" data-scene="1" aria-label="牆外之夢">
+        <div class="plane plane-scene" data-plane="s1-scene">
+          <img
+            src="assets/layers/s1-scene-3840.webp"
+            alt="黎明薄霧中聳立的瑪利亞之牆與牆內城鎮"
+            width="3840"
+            height="2160"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="cover-title-layer" id="cover-title-layer">
+          <h1 class="cover-title" data-qa-label="cover-h1: 艾爾文·史密斯">艾爾文·史密斯</h1>
+        </div>
+        <div class="plane plane-mid" data-plane="s1-mid">
+          <img
+            src="assets/layers/s1-mid-3840.webp"
+            alt="身披深綠披風、騎乘戰馬遠望高牆的指揮官背影"
+            width="3840"
+            height="2160"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="plane plane-near" data-plane="s1-near">
+          <img
+            src="assets/layers/s1-near-3840.webp"
+            alt="兩側近景暗色岩壁、松枝與荒草"
+            width="3840"
+            height="2160"
+            fetchpriority="high"
+          />
+        </div>
+        <p class="cover-subtitle-wrap" id="cover-subtitle-wrap" data-qa-label="cover-sub: 獻出心臟">獻出心臟</p>
+      </section>
+
+      <!-- Scene 2: Childhood Classroom -->
+      <section class="scene" id="scene-2" data-scene="2" aria-label="課堂上的疑問">
+        <div class="plane plane-scene" data-plane="s2-scene">
+          <img
+            src="assets/layers/s2-scene-3840.webp"
+            alt="暮色中的木造教室、拱形彩窗、提燈與書架"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-mid" data-plane="s2-mid">
+          <img
+            src="assets/layers/s2-mid-3840.webp"
+            alt="古舊橡木書桌一角，放著皮面史書、黃銅羅盤、油燈與羽毛筆"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-near" data-plane="s2-near">
+          <img
+            src="assets/layers/s2-near-3840.webp"
+            alt="近景深色厚重窗簾與雕花木柱"
+            width="3840"
+            height="2160"
+          />
+        </div>
+      </section>
+
+      <!-- Scene 3: Long-Distance Scouting Formation -->
+      <section class="scene" id="scene-3" data-scene="3" aria-label="長距離索敵陣型">
+        <div class="plane plane-scene" data-plane="s3-scene">
+          <img
+            src="assets/layers/s3-scene-3840.webp"
+            alt="迷霧籠罩的巨木森林原野，遠方升起赤紅與深綠信號彈狼煙"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-mid" data-plane="s3-mid">
+          <img
+            src="assets/layers/s3-mid-3840.webp"
+            alt="石灰岩崖邊放著黃銅信號槍、裝滿彈藥的皮帶與深綠披風"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-near" data-plane="s3-near">
+          <img
+            src="assets/layers/s3-near-3840.webp"
+            alt="前景右緣的暗色針葉樹枝與岩崖"
+            width="3840"
+            height="2160"
+          />
+        </div>
+      </section>
+
+      <!-- Scene 4: Uprising & Losing His Arm -->
+      <section class="scene" id="scene-4" data-scene="4" aria-label="王政顛覆與斷臂">
+        <div class="plane plane-scene" data-plane="s4-scene">
+          <img
+            src="assets/layers/s4-scene-3840.webp"
+            alt="雨夜月光灑入哥德式石柱長廊，懸掛著深綠色軍團旗幟"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-near" data-plane="s4-near">
+          <img
+            src="assets/layers/s4-near-3840.webp"
+            alt="冷色月光映照的深色絨簾與石柱"
+            width="3840"
+            height="2160"
+          />
+        </div>
+      </section>
+
+      <!-- Scene 5: Final Charge at Shiganshina -->
+      <section class="scene" id="scene-5" data-scene="5" aria-label="奪還戰最後衝鋒">
+        <div class="plane plane-scene" data-plane="s5-scene">
+          <img
+            src="assets/layers/s5-scene-3840.webp"
+            alt="黃昏餘燼中的斷壁殘垣，騎兵隊列衝向遠方塵霧與高牆"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-mid" data-plane="s5-mid">
+          <img
+            src="assets/layers/s5-mid-3840.webp"
+            alt="披著餘燼微光、朝高牆缺口奔赴的指揮官背影"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-near" data-plane="s5-near">
+          <img
+            src="assets/layers/s5-near-3840.webp"
+            alt="暮色籠罩的近景右緣殘岩與枯枝"
+            width="3840"
+            height="2160"
+          />
+        </div>
+      </section>
+
+      <!-- Scene 6: Dawn Finale Beyond the Walls -->
+      <section class="scene" id="scene-6" data-scene="6" aria-label="黎明彼端的大海">
+        <div class="plane plane-scene" data-plane="s6-scene">
+          <img
+            src="assets/layers/s6-scene-3840.webp"
+            alt="從古老高牆頂端遠望層巒疊嶂與破曉金色海平線"
+            width="3840"
+            height="2160"
+          />
+        </div>
+        <div class="plane plane-near" data-plane="s6-near">
+          <img
+            src="assets/layers/s6-near-3840.webp"
+            alt="晨光微風中的近景岩崖與松枝剪影"
+            width="3840"
+            height="2160"
+          />
+        </div>
+      </section>
+
+      <!-- Physical One-Way Transition Wipes -->
+      <div class="wipe-layer" id="wipe-t1" aria-hidden="true">
+        <img
+          id="wipe-t1-left"
+          class="wipe-img"
+          src="assets/layers/t1-gate-left-3840.webp"
+          alt=""
+          width="3840"
+          height="2160"
+        />
+        <img
+          id="wipe-t1-right"
+          class="wipe-img"
+          src="assets/layers/t1-gate-right-3840.webp"
+          alt=""
+          width="3840"
+          height="2160"
+        />
+      </div>
+
+      <div class="wipe-layer" id="wipe-t2" aria-hidden="true">
+        <img
+          id="wipe-t2-trunk"
+          class="wipe-img"
+          src="assets/layers/t2-trunk-3840.webp"
+          alt=""
+          width="3840"
+          height="2160"
+        />
+      </div>
+
+      <div class="wipe-layer" id="wipe-t3" aria-hidden="true">
+        <img
+          id="wipe-t3-beam"
+          class="wipe-img"
+          src="assets/layers/t3-beam-3840.webp"
+          alt=""
+          width="3840"
+          height="2160"
+        />
+      </div>
+
+      <div class="wipe-layer" id="wipe-t4" aria-hidden="true">
+        <img
+          id="wipe-t4-pillar"
+          class="wipe-img"
+          src="assets/layers/t4-pillar-3840.webp"
+          alt=""
+          width="3840"
+          height="2160"
+        />
+      </div>
+    </div>
+
+    <!-- Typography Overlays (anchored cleanly in calm verified negative space) -->
+    <div class="copy-stage" aria-live="polite">
+      <article class="story-beat beat-left" id="copy-2">
+        <h2>他問出無人敢問的問題</h2>
+        <p>
+          童年課堂上，年幼的艾爾文向身為教師的父親發問：牆外的人類真的全都滅絕了嗎？這道關於歷史真偽的質疑，奪走了父親的性命，也在他心中刻下再也無法抹去的執念。
+        </p>
+        <p>
+          從那一天起，他踏入兵團並非為了榮耀或生存，只為親眼證明父親所說的那個世界確實存在。
+        </p>
+      </article>
+
+      <article class="story-beat beat-left" id="copy-3">
+        <h2>在迷霧與巨人之間開拓生路</h2>
+        <p>
+          接任調查兵團第十三任團長後，他發明了長距離索敵陣型，以赤紅與深綠信號彈替代無謂的近身犧牲，讓牆外遠征的存活率大幅提升。
+        </p>
+        <p>
+          每一次出征仍伴隨同伴倒下。他在風雨與狼煙之中冷靜計算風險，把每一份恐懼鎖進披風深處。
+        </p>
+      </article>
+
+      <article class="story-beat beat-left" id="copy-4">
+        <h2>為了人類的黎明，背負惡魔之名</h2>
+        <p>
+          即使右臂在營救戰友的衝鋒中被巨人扯斷，他依然高舉左臂怒吼前進。回到王都後，他以兵變推翻腐敗貴族，將所有人的未來押上絞刑架。
+        </p>
+        <p>
+          他清楚自己並非拯救蒼生的英雄，只是為抵達地下室真相而不惜讓雙手沾滿泥血的賭徒。
+        </p>
+      </article>
+
+      <article class="story-beat beat-left" id="copy-5">
+        <h2>放棄夢想，率領新兵赴死</h2>
+        <p>
+          真相就在希干希納區那一扇地下室門後，近得彷彿伸手就能觸及。面對絕望的巨石砲火，他終於放下藏了一輩子的私心，迎向無人生還的死亡衝鋒。
+        </p>
+        <p>
+          他對顫抖的新兵喊出最後的信念：逝去之人的意義，由活下來的我們親手賦予。
+        </p>
+      </article>
+
+      <article class="story-beat beat-finale" id="copy-6">
+        <h2>獻出心臟，迎向未曾見過的黎明</h2>
+        <p>
+          高牆之外的海平線終究被後來者看見。艾爾文·史密斯留在晨光前夕的背影，成為每一名士兵在絕境中昂首前行的旗幟。
+        </p>
+        <div class="finale-actions">
+          <button
+            type="button"
+            class="action-btn action-btn-primary"
+            command="show-modal"
+            commandfor="dialog-oath"
+            data-open-dialog="dialog-oath"
+          >
+            宣誓獻出心臟
+          </button>
+          <button
+            type="button"
+            class="action-btn action-btn-secondary"
+            command="show-modal"
+            commandfor="dialog-chronicle"
+            data-open-dialog="dialog-chronicle"
+          >
+            查閱生平檔案
+          </button>
+        </div>
+        <p class="finale-colophon">紀念調查兵團第十三任團長艾爾文·史密斯，牆外自由之路由此展開。</p>
+      </article>
+    </div>
+
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </main>
+
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- Native Modal Dialog: Survey Corps Oath -->
+  <dialog id="dialog-oath" class="story-dialog" closedby="any" aria-labelledby="oath-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="oath-dialog-title">獻出心臟：入團誓詞</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" aria-label="關閉視窗">關閉</button>
+        </form>
+      </div>
+      <blockquote class="oath-quote">
+        「士兵們，憤怒吧！士兵們，嘶吼吧！士兵們，戰鬥吧！」
+      </blockquote>
+      <p class="dialog-desc">
+        輸入你的姓名或代號，立下屬於你的自由誓言，保留一張致敬艾爾文·史密斯團長的紀念誓詞卡。
+      </p>
+      <form id="oath-form" class="oath-form" novalidate>
+        <label for="recruit-name">士兵姓名或代號</label>
+        <div class="oath-input-row">
+          <input
+            id="recruit-name"
+            name="recruit"
+            type="text"
+            maxlength="24"
+            placeholder="例如：調查兵團新兵"
+            autocomplete="name"
+            autofocus
+          />
+          <button type="submit" class="action-btn action-btn-primary">立下誓言</button>
+        </div>
+      </form>
+      <div id="oath-result" class="oath-card" hidden>
+        <p class="oath-card-heading">自由之翼紀念誓詞</p>
+        <p id="oath-card-text" class="oath-card-body"></p>
+        <button type="button" id="copy-oath-btn" class="action-btn action-btn-secondary">
+          複製誓詞
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Modal Dialog: Erwin Smith Chronicle -->
+  <dialog id="dialog-chronicle" class="story-dialog" closedby="any" aria-labelledby="chronicle-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="chronicle-dialog-title">艾爾文·史密斯生平檔案</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" aria-label="關閉視窗">關閉</button>
+        </form>
+      </div>
+      <p class="dialog-desc">
+        從壁內學堂的好奇少年，到引領人類衝向真相的調查兵團第十三任團長。以下記錄改變歷史的關鍵年份與抉擇。
+      </p>
+      <ol class="chronicle-list">
+        <li>
+          <span class="chronicle-year">少年時期</span>
+          <div>
+            <h3>壁內課堂的禁忌提問</h3>
+            <p>向擔任教師的父親詢問王政封鎖的歷史真相，父親隨後遭憲兵團暗殺，成為艾爾文一生的轉捩點。</p>
+          </div>
+        </li>
+        <li>
+          <span class="chronicle-year">844年</span>
+          <div>
+            <h3>長距離索敵陣型</h3>
+            <p>與里維等人結識並納入兵團，隨後推動以信號彈為核心的遠征陣型，顯著降低調查兵團折損率。</p>
+          </div>
+        </li>
+        <li>
+          <span class="chronicle-year">845年</span>
+          <div>
+            <h3>接掌第十三任團長</h3>
+            <p>瑪利亞之牆陷落後臨危受命，主張不惜付出代價也必須找出牆外巨人與人類世界背後的關聯。</p>
+          </div>
+        </li>
+        <li>
+          <span class="chronicle-year">850年</span>
+          <div>
+            <h3>斷臂衝鋒與王政顛覆</h3>
+            <p>於艾倫奪還戰中失去右臂仍堅持指揮作戰；隨後發動不流血政變推翻虛偽王政，為人類爭取奪還高牆的機會。</p>
+          </div>
+        </li>
+        <li>
+          <span class="chronicle-year">850年終戰</span>
+          <div>
+            <h3>希干希納區最後衝鋒</h3>
+            <p>在地下室近在咫尺之際選擇放下個人夢想，率領年輕士兵衝向巨石彈幕，為兵長里維創造逆轉戰局的唯一破口。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="dialog-footer">
+        <button type="button" class="action-btn action-btn-secondary" data-jump-p="0.00">返回序幕</button>
+        <button type="button" class="action-btn action-btn-primary" data-jump-p="0.84">重溫最終衝鋒</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
