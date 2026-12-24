@@ -120,6 +120,29 @@
     }
   }
 
+  /**
+   * Compute a safe horizontal focal-point shift (in % of the shared 16:9 frame)
+   * when viewing on portrait mobile screens so right-anchored hero art (lantern,
+   * flare pistol, smoke plumes, cavalry, dawn ocean) stays framed below text
+   * without ever exposing empty viewport edges.
+   */
+  function getPortraitPan(targetCenterNorm) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (vh <= 0 || vw / vh >= 0.98) return 0;
+    const frameW = Math.max(vw, vh * (16 / 9));
+    // Shift needed so targetCenterNorm (0..1 across frame) lands near viewport center
+    const desiredPx = (0.5 - targetCenterNorm) * frameW;
+    // Maximum shift that keeps both edges of the 16:9 frame outside the viewport
+    const maxPx = Math.max(0, (frameW - vw) * 0.5 - 8);
+    const clampedPx = Math.max(-maxPx, Math.min(maxPx, desiredPx));
+    return (clampedPx / frameW) * 100;
+  }
+
+  function isPortraitView() {
+    return window.innerHeight > 0 && window.innerWidth / window.innerHeight < 0.98;
+  }
+
   function setSceneState(idx, visible, { zIndex = 1, clipPath = 'none', tyPct = 0 } = {}) {
     const el = sceneEls[idx];
     if (!el) return;
@@ -155,7 +178,7 @@
       el.classList.remove('is-active');
       el.classList.add('is-hidden');
       el.style.opacity = '0';
-      el.style.transform = idx === 6 ? 'translate(-50%, 16px)' : 'translateY(16px)';
+      el.style.transform = 'translateY(16px)';
       return;
     }
 
@@ -175,8 +198,7 @@
     el.classList.remove('is-hidden');
     el.style.opacity = op.toFixed(3);
     const ty = REDUCED_MOTION ? 0 : yPx;
-    el.style.transform =
-      idx === 6 ? `translate(-50%, ${ty.toFixed(2)}px)` : `translateY(${ty.toFixed(2)}px)`;
+    el.style.transform = `translateY(${ty.toFixed(2)}px)`;
   }
 
   // Pointer parallax state (subtle opposing drift on desktop fine pointers)
@@ -238,6 +260,13 @@
     hideWipe(wipeEls.t3);
     hideWipe(wipeEls.t4);
 
+    const portrait = isPortraitView();
+    const pan2 = portrait ? getPortraitPan(0.76) : 0;
+    const pan3 = portrait ? getPortraitPan(0.74) : 0;
+    const pan4 = portrait ? getPortraitPan(0.67) : 0;
+    const pan5 = portrait ? getPortraitPan(0.69) : 0;
+    const pan6 = portrait ? getPortraitPan(0.63) : 0;
+
     // ------------------------------------------------------------------
     // S1 (0.00 -> 0.14) and T1 gates close/swap/open (0.14 -> 0.20)
     // ------------------------------------------------------------------
@@ -247,7 +276,11 @@
       const s = rangeT(p, 0, t1a);
       setSceneState(1, true, { zIndex: 10 });
       setPlane('s1-scene', -px * 0.55 * m, (-0.5 - s * 1.4 - py * 0.45) * m, 1.1 + s * 0.04 * m);
-      setPlane('s1-mid', px * 0.9 * m, (-s * 2.8 + py * 0.7) * m, 1.04 + s * 0.12 * m);
+      if (portrait) {
+        setPlane('s1-mid', 0, (1.0 + s * 0.2) * m, 1.02 + s * 0.08 * m);
+      } else {
+        setPlane('s1-mid', px * 0.9 * m, (-s * 2.8 + py * 0.7) * m, 1.04 + s * 0.12 * m);
+      }
       // Near cliff edges tuck slightly outward past borders & softly defocus on exit
       const exitBlur = s > 0.55 ? ((s - 0.55) / 0.45) * 3.5 : 0;
       setPlane('s1-near', -px * 1.35 * m, (-s * 1.8 - py * 0.6) * m, 1.04 + s * 0.18 * m, exitBlur);
@@ -286,11 +319,13 @@
     const [t2a, t2b] = WIN.t2;
     if (p >= t1Mid && p < t2b) {
       const s = rangeT(p, t1b, t2a);
+      const pDrift = portrait ? 0.6 - s * 1.2 : 1.2 - s * 2.4;
       setSceneState(2, true, { zIndex: 12 });
-      setPlane('s2-scene', (1.2 - s * 2.4 - px * 0.55) * m, -py * 0.45 * m, 1.12 + s * 0.03 * m);
-      setPlane('s2-mid', (1.2 - s * 2.8 + px * 0.8) * m, (0.8 - s * 1.6 + py * 0.5) * m, 1.04 + s * 0.05 * m);
+      setPlane('s2-scene', pan2 + (pDrift - px * 0.55) * m, -py * 0.45 * m, 1.12 + s * 0.03 * m);
+      setPlane('s2-mid', pan2 + ((portrait ? 0.8 - s * 1.6 : 1.2 - s * 2.8) + px * 0.8) * m, (0.8 - s * 1.6 + py * 0.5) * m, (portrait ? 1.0 : 1.04) + s * 0.05 * m);
       // Right-anchored curtain tucks outward cleanly (+tx) so glowing lantern & arched window shine through
-      const nearTx = Math.max(0, 11.5 + s * 3.0) + Math.max(0, px * 1.15 * m);
+      const nearBase = portrait ? 16.5 : 11.5;
+      const nearTx = pan2 + Math.max(0, nearBase + s * 3.0) + Math.max(0, px * 1.15 * m);
       setPlane('s2-near', nearTx, -py * 0.5 * m, 1.06 + s * 0.08 * m);
     }
 
@@ -311,11 +346,13 @@
         const leftBound = Math.max(0, Math.min(100, spineCenter));
         clip = `inset(0 0 0 ${leftBound.toFixed(3)}%)`;
       }
+      const pDrift = portrait ? -0.6 + s * 1.2 : -1.2 + s * 2.4;
       setSceneState(3, true, { zIndex: 14, clipPath: clip });
-      setPlane('s3-scene', (-1.2 + s * 2.4 - px * 0.5) * m, (-0.4 + s * 1.2 - py * 0.45) * m, 1.12 + s * 0.04 * m);
-      setPlane('s3-mid', (1.2 - s * 2.4 + px * 0.85) * m, (1.0 - s * 2.0 + py * 0.6) * m, 1.05 + s * 0.07 * m);
+      setPlane('s3-scene', pan3 + (pDrift - px * 0.5) * m, (-0.4 + s * 1.2 - py * 0.45) * m, 1.12 + s * 0.04 * m);
+      setPlane('s3-mid', pan3 + ((portrait ? 0.6 - s * 1.2 : 1.2 - s * 2.4) + px * 0.85) * m, (1.0 - s * 2.0 + py * 0.6) * m, (portrait ? 0.98 : 1.05) + s * 0.07 * m);
       // Tuck right cliff well outward so crimson & emerald flare smoke plumes stay unobstructed
-      const s3NearTx = Math.max(0, 12.0 + s * 2.5) + Math.max(0, px * 1.25 * m);
+      const s3Base = portrait ? 18.0 : 12.0;
+      const s3NearTx = pan3 + Math.max(0, s3Base + s * 2.5) + Math.max(0, px * 1.25 * m);
       setPlane('s3-near', s3NearTx, (1.4 - s * 2.4 - py * 0.5) * m, 1.06 + s * 0.08 * m, 1.1 * m);
     }
 
@@ -336,9 +373,11 @@
         const topBound = Math.max(0, Math.min(100, spineCenter));
         clip = `inset(${topBound.toFixed(3)}% 0 0 0)`;
       }
+      const pDrift = portrait ? 0.5 - s * 1.0 : 1.0 - s * 2.0;
       setSceneState(4, true, { zIndex: 16, clipPath: clip });
-      setPlane('s4-scene', (1.0 - s * 2.0 - px * 0.5) * m, -py * 0.45 * m, 1.12 + s * 0.03 * m);
-      const s4NearTx = Math.max(0, 8.5 + s * 3.0) + Math.max(0, px * 1.2 * m);
+      setPlane('s4-scene', pan4 + (pDrift - px * 0.5) * m, -py * 0.45 * m, 1.12 + s * 0.03 * m);
+      const s4Base = portrait ? 16.0 : 8.5;
+      const s4NearTx = pan4 + Math.max(0, s4Base + s * 3.0) + Math.max(0, px * 1.2 * m);
       setPlane('s4-near', s4NearTx, -py * 0.55 * m, 1.06 + s * 0.08 * m, 1.5 * m);
     }
 
@@ -363,10 +402,12 @@
         const u = easeInOutCubic(rangeT(p, t5a, t5b));
         tyTilt = -u * 100;
       }
+      const pDrift = portrait ? -0.5 + s * 1.0 : -1.0 + s * 2.0;
       setSceneState(5, true, { zIndex: 18, clipPath: clip, tyPct: tyTilt });
-      setPlane('s5-scene', (-1.0 + s * 2.0 - px * 0.5) * m, (0.4 - s * 1.4 - py * 0.45) * m, 1.12 + s * 0.04 * m);
-      setPlane('s5-mid', (-1.2 + s * 2.6 + px * 0.9) * m, (0.8 - s * 1.8 + py * 0.5) * m, 1.04 + s * 0.08 * m);
-      const s5NearTx = Math.max(0, 12.0 + s * 2.6) + Math.max(0, px * 1.25 * m);
+      setPlane('s5-scene', pan5 + (pDrift - px * 0.5) * m, (0.4 - s * 1.4 - py * 0.45) * m, 1.12 + s * 0.04 * m);
+      setPlane('s5-mid', pan5 + ((portrait ? -0.6 + s * 1.2 : -1.2 + s * 2.6) + px * 0.9) * m, (portrait ? 2.2 - s * 1.4 : 0.8 - s * 1.8 + py * 0.5) * m, (portrait ? 0.96 : 1.04) + s * 0.08 * m);
+      const s5Base = portrait ? 18.0 : 12.0;
+      const s5NearTx = pan5 + Math.max(0, s5Base + s * 2.6) + Math.max(0, px * 1.25 * m);
       setPlane('s5-near', s5NearTx, -py * 0.55 * m, 1.06 + s * 0.09 * m, 1.3 * m);
     }
 
@@ -378,10 +419,10 @@
       const s = rangeT(p, t5b, 1);
       const tyTilt = (1 - u) * 100;
       setSceneState(6, true, { zIndex: 20, tyPct: tyTilt });
-      setPlane('s6-scene', -px * 0.45 * m, (0.6 - s * 1.2 - py * 0.4) * m, 1.12 + s * 0.03 * m);
+      setPlane('s6-scene', pan6 - px * 0.45 * m, (0.6 - s * 1.2 - py * 0.4) * m, 1.12 + s * 0.03 * m);
       // Outer indigo cliff/pine edges scale wider so center ocean horizon & battlements stay pure
       const s6Scale = 1.16 + s * 0.08 * m;
-      setPlane('s6-near', -px * 0.85 * m, (1.2 - s * 1.8 - py * 0.4) * m, s6Scale, 1.4 * m);
+      setPlane('s6-near', (portrait ? pan6 * 0.4 : 0) - px * 0.85 * m, (1.2 - s * 1.8 - py * 0.4) * m, s6Scale, 1.4 * m);
     }
 
     // ------------------------------------------------------------------
